@@ -1,3 +1,4 @@
+
 :root{--bg:#07102a;--p1:#0f1f4a;--p2:#162b60;--gold:#ffc94d;--teal:#4fe3d0;--blue:#6ea8ff;--rose:#ff8fa3;--vio:#b9a2ff;--ink:#fff;--mut:#c9d6f5}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI","Noto Naskh Arabic",Arial,sans-serif;font-size:19px;line-height:1.6;direction:rtl}
