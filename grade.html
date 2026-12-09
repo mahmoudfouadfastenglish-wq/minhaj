@@ -3,13 +3,13 @@ const D=window.MINHAJ,gid=parseInt(new URLSearchParams(location.search).get('g')
 const G=D.grades.find(x=>x.g===gid)||D.grades[0];
 document.title='منهاج | '+G.name;
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-let si=0,ui=0;
+const _q=new URLSearchParams(location.search);let si=parseInt(_q.get('s')||'0',10),ui=parseInt(_q.get('u')||'0',10);
 function render(){
  const S=G.semesters[si],U=S.units[ui];
  document.getElementById('tabs').innerHTML=G.semesters.map((s,i)=>'<button class="tab'+(i==si?' on':'')+'" onclick="si='+i+';ui=0;render()">'+s.label+'</button>').join('');
- document.getElementById('units').innerHTML='<h3>الوحدات</h3>'+S.units.map((u,i)=>'<button class="u'+(i==ui?' on':'')+'" onclick="ui='+i+';render()"><span>'+esc(u.label)+(u.title?' · '+esc(u.title):'')+'</span><em>'+u.lessons.length+' درس</em></button>').join('');
+ document.getElementById('units').innerHTML='<h3>الوحدات</h3>'+S.units.map((u,i)=>'<button class="u'+(i==ui?' on':'')+'" onclick="ui='+i+';render()"><span>'+esc(u.label)+(u.title?' · '+esc(u.title):'')+'</span><em>'+(u.lessons.length?u.lessons.length+' درس':(u.audio.length?u.audio.length+' صوت':'0 درس'))+'</em></button>').join('');
  let h='<div class="hero" style="text-align:right;padding:22px 28px"><h1 style="font-size:32px">'+esc(U.label)+'</h1>'+(U.title?'<p style="direction:ltr;text-align:right">'+esc(U.title)+'</p>':'')+'</div>';
- h+=U.lessons.length?U.lessons.map(l=>'<div class="les"><i>'+(l.n>=100?'G':l.n==999?'•':l.n)+'</i><span>'+esc(l.name)+'</span><a class="btn" target="_blank" rel="noopener" href="'+l.ppt.url+'">البوربوينت</a></div>').join(''):'<div class="empty">لا توجد عروض في هذه الوحدة</div>';
+ h+=U.lessons.length?U.lessons.map(l=>'<div class="les"><i>'+(l.n>=100?'G':l.n==999?'•':l.n)+'</i><span>'+esc(l.name)+'</span><a class="btn" target="_blank" rel="noopener" href="'+l.ppt.url+'">البوربوينت</a></div>').join(''):(U.audio.length?U.audio.map((a,i)=>'<div class="les"><i>'+(i+1)+'</i><span>'+esc(a.name.replace(/\.mp3$/i,''))+'</span><a class="btn" target="_blank" rel="noopener" href="'+a.url+'">اسمع</a></div>').join(''):'<div class="empty">لا توجد عروض في هذه الوحدة</div>');
  document.getElementById('main').innerHTML=h;
  let p='<h3>حزمة الوحدة</h3>';
  const row=(c,ch,t,arr)=>arr.map(a=>'<div class="pk" style="--c:'+c+'"><div class="ic">'+ch+'</div><span>'+t+'</span><a class="b" target="_blank" rel="noopener" href="'+a.url+'">فتح</a></div>').join('');
