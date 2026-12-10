@@ -13,7 +13,9 @@ jobs:
       - name: assemble
         run: |
           if [ ! -f practice.part1 ]; then echo "no parts, nothing to do"; exit 0; fi
-          cat practice.part1 practice.part2 > practice.json
+          head -c -1 practice.part1 > /tmp/p1
+          head -c -1 practice.part2 > /tmp/p2
+          cat /tmp/p1 /tmp/p2 > practice.json
           python3 -c "import json;d=json.load(open('practice.json'));print('keys',len(d))"
           rm -f practice.part1 practice.part2
       - name: commit
