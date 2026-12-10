@@ -201,7 +201,11 @@ const stream=u=>{const i=did(u);return i?('https://drive.usercontent.google.com/
 const thumb=u=>{const i=did(u);return i?('https://drive.google.com/thumbnail?id='+i+'&sz=w720'):''};
 const toasty=msg=>{const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)};
 
-let si=parseInt(P.get('s')||'0',10),ui=parseInt(P.get('u')||'0',10);
+const num=(v,d)=>{const t=String(v==null?'':v).trim();if(!t)return d;const m=t.match(/^s?(\d+)$/i);if(!m)return d;const n=parseInt(m[1],10);if(isNaN(n))return d;return /^s/i.test(t)?n-1:n;};
+let si=num(P.get('s'),0),ui=num(P.get('u'),0);
+if(si<0)si=0;if(ui<0)ui=0;
+if(si>=G.semesters.length)si=0;
+if(!G.semesters[si].units[ui])ui=0;
 const state=()=>({si,ui});
 
 function lessonActions(l,i){
