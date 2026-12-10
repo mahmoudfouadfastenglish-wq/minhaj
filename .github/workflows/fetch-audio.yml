@@ -6,8 +6,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-env:
-  LIMIT: "5"
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -28,20 +26,22 @@ jobs:
           fs.writeFileSync("pairs.txt",out.join("\n")+"\n");
           console.log("pairs:",out.length);
           '
-      - name: download (limited for test)
+      - name: download audio
         run: |
-          mkdir -p audio
           n=0; f=0
-          head -n "$LIMIT" pairs.txt | while read -r id path; do
+          while read -r id path; do
             [ -z "$id" ] && continue
+            mkdir -p "$(dirname "$path")"
             [ -s "$path" ] && continue
-            if curl -sL --retry 3 --max-time 180 -o "$path" "https://drive.usercontent.google.com/download?id=$id&export=download"; then echo "OK $path"; else echo "FAIL $path"; fi
-          done
-          ls -l audio | head -10
+            if curl -sL --retry 4 --retry-delay 3 --max-time 240 -o "$path" "https://drive.usercontent.google.com/download?id=$id&export=download"; then n=$((n+1)); else f=$((f+1)); echo "FAIL $id $path"; fi
+          done < pairs.txt
+          echo "downloaded=$n failed=$f"
+          find audio -name '*.mp3' | wc -l
           du -sh audio
       - name: commit
         run: |
           git config user.name "minhaj-bot"
           git config user.email "actions@users.noreply.github.com"
+          git rm -q --ignore-unmatch audio/g5-s1-u1-w-*.mp3
           git add audio
-          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "audio: test batch from data.js" && git push; fi
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "audio: 679 lesson mp3 files (local paths from data.js)" && git push; fi
