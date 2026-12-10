@@ -252,6 +252,7 @@ h+='<h3 style="margin:22px 0 10px">دروس الوحدة ('+U.lessons.length+')<
 h+=U.lessons.map((l,i)=>'<div class="lrow"><i>'+(l.n>=100?'G':l.n)+'</i><span>'+esc(l.name)+'</span><div class="act">'+
    (l.ppt&&l.ppt.url?'<button class="btn sm" onclick="showPpt('+i+')">اعرض العرض</button>':'')+
    (QK['g'+gid+'-s'+(si+1)+'-u'+(ui+1)+'-l'+(i+1)]?'<a class="btn sm" href="practice.html?k=g'+gid+'-s'+(si+1)+'-u'+(ui+1)+'-l'+(i+1)+'&m=exam">اختبار إلكتروني</a><a class="btn sm" href="practice.html?k=g'+gid+'-s'+(si+1)+'-u'+(ui+1)+'-l'+(i+1)+'&m=cards">فلاش كاردز</a>':'')+
+   '<a class="btn sm" href="lesson.html?g='+gid+'&s='+si+'&u='+ui+'&l='+l.n+'">مصادر الدرس</a>'+
    '<button class="btn sm" onclick="copyLesson('+i+')">انسخ لينك الدرس</button></div></div><div id="p'+i+'"></div>').join('');
 if(U.game) h+='<div class="lrow" style="margin-top:12px"><i>G</i><span>لعبة كلمات الوحدة</span><div class="act"><a class="btn sm" href="games.html?k='+encodeURIComponent(U.game)+'">العب</a></div></div>';
 if(U.audio&&U.audio.length){h+='<h3 style="margin:22px 0 10px">الملفات الصوتية ('+U.audio.length+')</h3>'+
