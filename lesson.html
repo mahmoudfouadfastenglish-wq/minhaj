@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منهاج · مصادر الدرس</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#0B1B33; --bg2:#122744; --card:#152E4F; --line:#25456E;
+    --txt:#F3F7FF; --dim:#A8BFDD; --gold:#FFD166; --red:#FF6B6B; --green:#6EE7B7;
+  }
+  html.light{
+    --bg:#F5F7FB; --bg2:#FFFFFF; --card:#FFFFFF; --line:#D6DFEC;
+    --txt:#0B1B33; --dim:#4A5D78; --gold:#B07A00; --red:#C0392B; --green:#0F7B5A;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+       font-family:"Segoe UI",Tahoma,system-ui,sans-serif;font-size:18px;line-height:1.6}
+  a{color:var(--gold);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header{background:var(--bg2);border-bottom:2px solid var(--line);padding:14px 18px;
+         display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .brand{font-weight:800;font-size:22px;letter-spacing:.3px}
+  .brand span{color:var(--gold)}
+  .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  input[type=search],select{background:var(--card);color:var(--txt);border:2px solid var(--line);
+       border-radius:10px;padding:9px 12px;font-size:17px;font-family:inherit;min-width:130px}
+  input[type=search]{min-width:260px}
+  button{background:var(--gold);color:#0B1B33;border:0;border-radius:10px;padding:10px 16px;
+       font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+  main{max-width:1080px;margin:0 auto;padding:18px}
+  .crumbs{color:var(--dim);font-size:16px;margin-bottom:10px}
+  h1{font-size:30px;margin:6px 0 4px}
+  .focus{display:inline-block;background:var(--card);border:2px solid var(--line);
+         border-radius:999px;padding:4px 14px;font-size:16px;color:var(--gold);font-weight:700}
+  .cards{display:grid;gap:14px;margin-top:18px}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card h2{margin:0 0 8px;font-size:20px;color:var(--gold)}
+  .pages{font-size:26px;font-weight:800}
+  .dim{color:var(--dim);font-size:16px}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  audio{width:100%;margin-top:8px}
+  .track{border-top:1px solid var(--line);padding:10px 0}
+  .track:first-of-type{border-top:0}
+  #results{margin-top:16px;display:grid;gap:8px}
+  .hit{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+  .hit:hover{border-color:var(--gold)}
+  .hit b{color:var(--gold)}
+  .hidden{display:none}
+  footer{color:var(--dim);text-align:center;padding:26px 10px;font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">منهاج <span>·</span> مصادر الدرس</div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="ابحث بالكلمة: درس، وحدة، قراءة، كتابة…">
+    <select id="sel-g"></select>
+    <select id="sel-s"></select>
+    <select id="sel-u"></select>
+    <select id="sel-l"></select>
+    <button id="theme">وضع فاتح</button>
+  </div>
+</header>
+<main>
+  <div class="crumbs" id="crumbs"></div>
+  <div id="lesson"></div>
+  <div id="results" class="hidden"></div>
+</main>
+<footer>Mr. Mahmoud Fouad · Fast English · مصادر رسمية من وزارة التربية والتعليم</footer>
+<script src="sources.js"></script>
+<script>
+const L = window.SOURCES.lessons;
+const $ = s => document.querySelector(s);
+const focusAr = f => f;
+
+function opt(sel, val, label){ const o=document.createElement('option'); o.value=val; o.textContent=label; sel.appendChild(o); }
+
+function uniq(arr){ return [...new Set(arr)]; }
+
+function buildSelects(){
+  const gs = uniq(L.map(x=>x.g));
+  gs.forEach(g=>opt($('#sel-g'), g, 'الصف '+g));
+  refreshSem();
+}
+function refreshSem(){
+  const g=+$('#sel-g').value;
+  $('#sel-s').innerHTML='';
+  uniq(L.filter(x=>x.g===g).map(x=>x.s)).forEach(s=>opt($('#sel-s'), s, 'الفصل '+s));
+  refreshUnit();
+}
+function refreshUnit(){
+  const g=+$('#sel-g').value, s=+$('#sel-s').value;
+  $('#sel-u').innerHTML='';
+  uniq(L.filter(x=>x.g===g&&x.s===s).map(x=>x.u)).forEach(u=>{
+    const row=L.find(x=>x.g===g&&x.s===s&&x.u===u);
+    opt($('#sel-u'), u, row.unit_ar+' · '+row.unit);
+  });
+  refreshLesson();
+}
+function refreshLesson(){
+  const g=+$('#sel-g').value, s=+$('#sel-s').value, u=+$('#sel-u').value;
+  $('#sel-l').innerHTML='';
+  L.filter(x=>x.g===g&&x.s===s&&x.u===u).forEach(x=>opt($('#sel-l'), x.l, 'الدرس '+x.l));
+  render();
+}
+function render(){
+  const g=+$('#sel-g').value, s=+$('#sel-s').value, u=+$('#sel-u').value, l=+$('#sel-l').value;
+  const x = L.find(r=>r.g===g&&r.s===s&&r.u===u&&r.l===l);
+  if(!x) return;
+  $('#crumbs').textContent = `الصف ${g} ← الفصل ${s} ← ${x.unit_ar} ${x.unit} ← الدرس ${x.l}`;
+  const cbPages = (x.cb[0]==null) ? 'الصفحة مش محددة في دليل المعلم' : x.cb[0]===x.cb[1] ? 'صفحة <span dir="ltr">'+x.cb[0]+'</span>'
+        : 'صفحات <span dir="ltr">'+x.cb[0]+'–'+x.cb[1]+'</span>';
+  const sbPages = (x.sb[0]==null) ? 'الصفحة لسه مش متأكدة' : x.sb[0]===x.sb[1] ? 'صفحة <span dir="ltr">'+x.sb[0]+'</span>'
+        : 'صفحات <span dir="ltr">'+x.sb[0]+'–'+x.sb[1]+'</span>';
+  const focusChip = (!x.focus || x.focus==='?') ? 'درس' : (x.focus_ar && x.focus_ar!==x.focus ? x.focus_ar+' · '+x.focus : x.focus);
+  const unitAudio = x.unit_audio || [];
+  const trackList = (x.audio && x.audio.length) ? x.audio : unitAudio;
+  const audioLabel = (x.audio && x.audio.length) ? 'الاستماع · Ministry audio'
+      : (x.audio_codes ? 'الاستماع · أرقام المقاطع في دليل المعلم' : 'الاستماع · مقاطع الوحدة');
+  const audioNote = (x.audio && x.audio.length) ? ''
+      : ((x.audio_codes || x.cb_label && x.cb_label.indexOf('Student') >= 0) ? ''
+         : '<div class="dim">دليل المعلم مش بيسمّي مقطع لكل درس، فدي مقاطع الوحدة كلها.</div>');
+  let tracks = trackList.map(t=>`
+    <div class="track">
+      <div class="row"><b dir="ltr">${t.name}</b><a href="${t.url}" target="_blank" rel="noopener">فتح المقطع ↗</a></div>
+      <audio controls preload="none" src="${t.url}"></audio>
+    </div>`).join('');
+  if(!tracks && x.audio_codes)
+    tracks = '<div class="dim">أرقام المقاطع في دليل المعلم: <b dir="ltr">'+x.audio_codes+'</b> — '+
+      '<a href="https://ict.moe.gov.om/audio/" target="_blank" rel="noopener">مكتبة الصوت الوزارية ↗</a></div>';
+  if(!tracks) tracks = '<div class="dim">مفيش مقاطع صوت مربوطة بالدرس ده. '+
+      '<a href="https://ict.moe.gov.om/audio/" target="_blank" rel="noopener">مكتبة الصوت الوزارية ↗</a></div>';
+  $('#lesson').innerHTML = `
+    <h1>الدرس ${x.l} · ${x.unit}</h1>
+    <span class="focus">${focusChip}</span>
+    <div class="cards">
+      <div class="card">
+        <h2>${x.cb_label || 'كتاب الطالب'}</h2>
+        <div class="pages">${cbPages}</div>
+        <div class="row"><span class="dim">الكتاب الرسمي</span>
+          <a href="${x.cb_link}" target="_blank" rel="noopener">افتح الصفحة في كتاب الوزارة ↗</a></div>
+      </div>
+      <div class="card">
+        <h2>${x.sb_label || 'كتاب النشاط'}</h2>
+        <div class="pages">${sbPages}</div>
+        <div class="row"><span class="dim">${x.sb_tb.length?('دليل المعلم بيسمّي صفحة '+x.sb_tb.join(' و ')):'مدى قسم الدرس'}</span>
+          <a href="${x.sb_link}" target="_blank" rel="noopener">افتح الصفحة في كتاب الوزارة ↗</a></div>
+      </div>
+      <div class="card">
+        <h2>${audioLabel}</h2>
+        ${audioNote}
+        ${tracks}
+      </div>
+      <div class="card">
+        <h2>الامتحان الإلكتروني</h2>
+        <div class="row"><span class="dim">أسئلة الدرس على المنصة</span>
+          <a href="${x.practice}" target="_blank" rel="noopener">افتح الامتحان ↗</a></div>
+      </div>
+    </div>`;
+}
+function search(){
+  const q = $('#q').value.trim().toLowerCase();
+  const box = $('#results');
+  if(q.length<2){ box.classList.add('hidden'); box.innerHTML=''; return; }
+  const hits = L.filter(x =>
+    (x.unit+' '+x.unit_ar+' '+x.focus+' '+x.focus_ar+' '+x.l).toLowerCase().includes(q));
+  box.classList.remove('hidden');
+  box.innerHTML = hits.length
+    ? hits.slice(0,40).map(x=>`<div class="hit" data-g="${x.g}" data-s="${x.s}" data-u="${x.u}" data-l="${x.l}">
+        <b>${x.unit_ar} · ${x.unit}</b> — الدرس ${x.l} · ${x.focus_ar}
+        <span class="dim"> · كتاب الطالب <span dir="ltr">${x.cb[0]}–${x.cb[1]}</span> · نشاط <span dir="ltr">${x.sb[0]}–${x.sb[1]}</span></span></div>`).join('')
+    : '<div class="dim">مفيش نتيجة.</div>';
+  box.querySelectorAll('.hit').forEach(h=>h.onclick=()=>{
+    $('#sel-g').value=h.dataset.g; refreshSem();
+    $('#sel-s').value=h.dataset.s; refreshUnit();
+    $('#sel-u').value=h.dataset.u; refreshLesson();
+    $('#sel-l').value=h.dataset.l; render();
+    box.classList.add('hidden'); $('#q').value='';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+}
+$('#sel-g').onchange=refreshSem; $('#sel-s').onchange=refreshUnit;
+$('#sel-u').onchange=refreshLesson; $('#sel-l').onchange=render;
+$('#q').oninput=search;
+$('#theme').onclick=()=>{
+  document.documentElement.classList.toggle('light');
+  $('#theme').textContent = document.documentElement.classList.contains('light') ? 'وضع غامق' : 'وضع فاتح';
+};
+function applyParams(){
+  const p = new URLSearchParams(location.search);
+  const g=p.get('g'), s=p.get('s'), u=p.get('u'), l=p.get('l'), q=p.get('q');
+  if(g && [...$('#sel-g').options].some(o=>o.value===g)){ $('#sel-g').value=g; refreshSem(); }
+  if(s){ $('#sel-s').value=s; refreshUnit(); }
+  if(u){ $('#sel-u').value=u; refreshLesson(); }
+  if(l && [...$('#sel-l').options].some(o=>o.value===l)){ $('#sel-l').value=l; render(); }
+  if(q){ $('#q').value=q; search(); }
+}
+buildSelects();
+applyParams();
+</script>
+</body>
+</html>
