@@ -13,7 +13,7 @@ function render(){
  document.getElementById('main').innerHTML=h;
  let p='<h3>حزمة الوحدة</h3>';
  const row=(c,ch,t,arr)=>arr.map(a=>'<div class="pk" style="--c:'+c+'"><div class="ic">'+ch+'</div><span>'+t+'</span><a class="b" target="_blank" rel="noopener" href="'+a.url+'">فتح</a></div>').join('');
- p+=row('#ff8fa3','V','فيديو الوحدة',U.video)+row('#ffc94d','Q','المهمة الإلكترونية',U.etask)+row('#6ea8ff','D','غرفة النقاش',U.disc)+row('#b9a2ff','W','ورقة عمل',U.other);
+ p+=row('#ff8fa3','V','فيديو الوحدة',U.video)+row('#ffc94d','Q','المهمة الإلكترونية',U.etask)+row('#6ea8ff','D','غرفة النقاش',U.disc)+row('#b9a2ff','W','ورقة عمل',U.other)+(U.game?row('#4fe3d0','G','لعبة الكلمات',[{url:'games.html?k='+encodeURIComponent(U.game)}]):'');
  if(U.audio.length)p+='<details><summary>الملفات الصوتية ('+U.audio.length+')</summary><div class="tr">'+U.audio.map(a=>'<a target="_blank" rel="noopener" href="'+a.url+'">'+esc(a.name.replace(/\.mp3$/i,''))+'</a>').join('')+'</div></details>';
  if(p==='<h3>حزمة الوحدة</h3>')p+='<div class="empty">لا توجد ملفات إضافية</div>';
  document.getElementById('pack').innerHTML=p;
