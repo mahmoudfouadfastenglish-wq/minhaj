@@ -246,11 +246,12 @@ function render(){
   p+=(U.etask||[]).map(a=>row('#ffcf5c','Q','المهمة الإلكترونية',a.url,'فتح')).join('');
   p+=(U.disc||[]).map(a=>row('#8ab4ff','D','غرفة النقاش',a.url,'فتح')).join('');
   p+=(U.other||[]).map(a=>row('#c6afff','W','ورقة عمل',a.url,'فتح')).join('');
+  p+='<a class="btn sm" style="display:block;text-align:center;margin-bottom:10px" href="unit.html?g='+gid+'&s='+si+'&u='+ui+'">خطة الوحدة كاملة</a>';
   p+='<div class="plan"><span class="p">دروس <b>'+U.lessons.length+'</b></span><span class="p">صوت <b>'+U.audio.length+'</b></span><span class="p">فيديو <b>'+((U.video||[]).length)+'</b></span></div>';
   p+='<div class="act" style="margin-top:14px"><button class="btn sm" onclick="copyUnit()">انسخ لينك الوحدة</button><button class="btn sm" onclick="downloadAll()">نزّل كل ملفات الوحدة</button></div>';
   document.getElementById('pack').innerHTML=p;
 
-  document.getElementById('pills').innerHTML=D.grades.map(x=>'<a class="g'+(x.g===G.g?' on':'')+'" href="grade.html?g='+x.g+'">'+x.g+'</a>').join('');
+  document.getElementById('pills').innerHTML=D.grades.map(x=>'<a class="g'+(x.g===G.g?' on':'')+'" href="grade.html?g='+x.g+'">'+x.g+'</a>').join('')+'<a class="g" href="search.html" title="بحث في المنصة">⌕</a>';
 }
 function go(s,u){si=s;ui=u;history.replaceState(null,'','grade.html?g='+gid+'&s='+s+'&u='+u);render();window.scrollTo({top:0,behavior:'smooth'});}
 
