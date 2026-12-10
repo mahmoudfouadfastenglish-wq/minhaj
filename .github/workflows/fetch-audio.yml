@@ -1,0 +1,47 @@
+name: fetch-audio
+on:
+  push:
+    paths:
+      - ".github/workflows/fetch-audio.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  LIMIT: "5"
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build pairs from data.js
+        run: |
+          node -e '
+          const fs=require("fs");global.window={};eval(fs.readFileSync("data.js","utf8"));
+          const D=global.window.MINHAJ||{};
+          const slug=n=>String(n||"").toLowerCase().replace(/\.mp3$/i,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"audio";
+          const out=[];
+          for(const g of D.grades||[])for(const s of g.semesters||[])for(const u of s.units||[])for(const a of (u.audio||[])){
+            const drv=String(a.drive||a.url||"").match(/[?&]id=([A-Za-z0-9_-]{20,})/); if(!drv)continue;
+            const p=(a.url&&String(a.url).startsWith("audio/"))?String(a.url):("audio/g"+g.g+"-s"+((g.semesters||[]).indexOf(s)+1)+"-u"+((s.units||[]).indexOf(u)+1)+"-"+slug(a.name)+".mp3");
+            out.push(drv[1]+" "+p);
+          }
+          fs.writeFileSync("pairs.txt",out.join("\n")+"\n");
+          console.log("pairs:",out.length);
+          '
+      - name: download (limited for test)
+        run: |
+          mkdir -p audio
+          n=0; f=0
+          head -n "$LIMIT" pairs.txt | while read -r id path; do
+            [ -z "$id" ] && continue
+            [ -s "$path" ] && continue
+            if curl -sL --retry 3 --max-time 180 -o "$path" "https://drive.usercontent.google.com/download?id=$id&export=download"; then echo "OK $path"; else echo "FAIL $path"; fi
+          done
+          ls -l audio | head -10
+          du -sh audio
+      - name: commit
+        run: |
+          git config user.name "minhaj-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add audio
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "audio: test batch from data.js" && git push; fi
