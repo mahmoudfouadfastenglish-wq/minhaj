@@ -228,7 +228,8 @@ footer b{display:block;color:var(--gold);font-size:18px;margin-top:6px;font-fami
 const D=window.MINHAJ, P=new URLSearchParams(location.search);
 const gid=parseInt(P.get('g')||'5',10);
 const G=D.grades.find(x=>x.g===gid)||D.grades[0];
-const si=parseInt(P.get('s')||'0',10), ui=parseInt(P.get('u')||'0',10);
+const num=(v,d)=>{const t=String(v==null?'':v).trim();if(!t)return d;const m=t.match(/^s?(\d+)$/i);if(!m)return d;const n=parseInt(m[1],10);if(isNaN(n))return d;return /^s/i.test(t)?n-1:n;};
+const si=Math.max(0,num(P.get('s'),0)), ui=Math.max(0,num(P.get('u'),0));
 const S=G.semesters[si]||G.semesters[0], U=S.units[ui]||S.units[0];
 document.title='منهاج | خطة '+U.label;
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
