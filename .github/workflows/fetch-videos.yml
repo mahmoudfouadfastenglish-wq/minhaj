@@ -13,6 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: download videos from drive
         run: |
+          rm -rf videos/videos
           mkdir -p videos
           while read -r id slug; do
             [ -z "$id" ] && continue
@@ -70,6 +71,7 @@ jobs:
           echo "downloaded: $(ls videos/*.mp4 2>/dev/null | wc -l)"
       - name: posters
         run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           cd videos
           for f in *.mp4; do
             b="${f%.mp4}"
