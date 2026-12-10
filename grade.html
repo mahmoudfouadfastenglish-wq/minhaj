@@ -229,7 +229,7 @@ function render(){
   if(U.video&&U.video.length){
     const v=U.video[0];
     const drive=v.drive||stream(v.url);
-    h+='<div class="vwrap"><video controls playsinline preload="none" poster="'+esc(thumb(drive))+'" src="'+esc(v.url)+'" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\''+esc(drive)+'\'}"></video>'+
+    h+='<div class="vwrap"><video controls playsinline preload="none" poster="'+esc(v.poster?v.poster+'?v=2':thumb(drive))+'" src="'+esc(v.url)+'" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\''+esc(drive)+'\'}"></video>'+
        '<div class="vfoot"><span style="color:var(--mut);font-size:14px">'+esc((v.name||'').replace(/_video\.mp4$/i,'').replace(/_/g,' '))+'</span>'+
        '<a href="'+esc(drive)+'" target="_blank" rel="noopener">تحميل الفيديو</a></div></div>';
   }

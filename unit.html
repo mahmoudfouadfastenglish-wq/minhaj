@@ -247,7 +247,7 @@ function build(){
 let h='<div class="card" style="padding:24px"><div class="plan-h"><div><h1 style="margin:0;font-size:30px">خطة '+esc(U.label)+'</h1><p style="margin:6px 0 0;color:var(--mut,#93a3bd)">'+esc(G.name)+' · '+esc(S.label)+(U.title?' · <bdi dir="ltr">'+esc(U.title)+'</bdi>':'')+'</p></div>'+
   '<div class="act"><a class="btn sm" href="grade.html?g='+gid+'&s='+si+'&u='+ui+'">افتح الوحدة في المنصة</a><button class="btn sm" onclick="window.print()">اطبع الخطة</button></div></div>';
 if(U.video&&U.video.length){const v=U.video[0],d=v.drive||stream(v.url);
-  h+='<div class="vwrap"><video controls playsinline preload="none" poster="'+esc(thumb(d))+'" src="'+esc(v.url)+'" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\''+esc(d)+'\'}"></video></div>';}
+  h+='<div class="vwrap"><video controls playsinline preload="none" poster="'+esc(v.poster?v.poster+'?v=2':thumb(d))+'" src="'+esc(v.url)+'" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\''+esc(d)+'\'}"></video></div>';}
 h+='<h3 style="margin:22px 0 10px">دروس الوحدة ('+U.lessons.length+')</h3>';
 h+=U.lessons.map((l,i)=>'<div class="lrow"><i>'+(l.n>=100?'G':l.n)+'</i><span>'+esc(l.name)+'</span><div class="act">'+
    (l.ppt&&l.ppt.url?'<button class="btn sm" onclick="showPpt('+i+')">اعرض العرض</button>':'')+
