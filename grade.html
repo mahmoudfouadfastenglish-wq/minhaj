@@ -164,23 +164,33 @@ footer b{display:block;color:var(--gold);font-size:18px;margin-top:6px;font-fami
   .u{font-size:16px;padding:12px 14px;min-height:54px}
 }
 
+.vid{margin:14px 0}
+.vid iframe{width:100%;max-width:680px;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block}
+.vidrow{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:8px;font-size:14px;color:#9fb0d0}
+.vidrow a,.aud a{color:#4fe3d0;text-decoration:none}
+.aud{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)}
 </style></head><body><header class="top"><a class="logo" href="index.html"><div class="mark">م</div><div>منهاج<small>منصة التحاضير للصفوف <bdi dir="ltr">5-12</bdi></small></div></a><div class="pills" id="pills"></div></header><div class="wrap"><div class="tabs" id="tabs"></div><div class="layout"><aside class="card" id="units"></aside><main id="main"></main><aside class="card" id="pack"></aside></div></div><footer>منصة التحاضير للصفوف <bdi dir="ltr">5-12</bdi><b>Fast English | Mr. Mahmoud Fouad</b></footer><script src="data.js"></script><script>
 const D=window.MINHAJ,gid=parseInt(new URLSearchParams(location.search).get('g')||'5',10);
 const G=D.grades.find(x=>x.g===gid)||D.grades[0];
 document.title='منهاج | '+G.name;
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const did=u=>{const m=String(u||'').match(/\/d\/([A-Za-z0-9_-]{10,})/)||String(u||'').match(/[?&]id=([A-Za-z0-9_-]{10,})/);return m?m[1]:''};
+const clean=u=>String(u||'').replace(/[?&]authuser=[^&]*/g,'');
+const vidBlock=arr=>(arr||[]).map(a=>{const i=did(a.url);return '<div class="vid">'+(i?'<iframe src="https://drive.google.com/file/d/'+i+'/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="'+esc(a.name||'video')+'"></iframe>':'')+'<div class="vidrow"><span>'+esc(a.name||'')+'</span><a href="'+clean(a.url)+'" target="_blank" rel="noopener">فتح في درايف</a></div></div>'}).join('');
+const audRow=a=>'<div class="aud"><span>'+esc((a.name||'').replace(/\.mp3$/i,''))+'</span><a href="'+clean(a.url)+'" target="_blank" rel="noopener">فتح</a></div>';
+
 const _q=new URLSearchParams(location.search);let si=parseInt(_q.get('s')||'0',10),ui=parseInt(_q.get('u')||'0',10);
 function render(){
  const S=G.semesters[si],U=S.units[ui];
  document.getElementById('tabs').innerHTML=G.semesters.map((s,i)=>'<button class="tab'+(i==si?' on':'')+'" onclick="si='+i+';ui=0;render()">'+s.label+'</button>').join('');
  document.getElementById('units').innerHTML='<h3>الوحدات</h3>'+S.units.map((u,i)=>'<button class="u'+(i==ui?' on':'')+'" onclick="ui='+i+';render()"><span>'+esc(u.label)+(u.title?' · '+esc(u.title):'')+'</span><em>'+(u.lessons.length?u.lessons.length+' درس':(u.audio.length?u.audio.length+' صوت':'0 درس'))+'</em></button>').join('');
  let h='<div class="hero" style="text-align:right;padding:22px 28px"><h1 style="font-size:32px">'+esc(U.label)+'</h1>'+(U.title?'<p style="direction:ltr;text-align:right">'+esc(U.title)+'</p>':'')+'</div>';
- h+=U.lessons.length?U.lessons.map(l=>'<div class="les"><i>'+(l.n>=100?'G':l.n==999?'•':l.n)+'</i><span>'+esc(l.name)+'</span><a class="btn" target="_blank" rel="noopener" href="'+l.ppt.url+'">البوربوينت</a></div>').join(''):(U.audio.length?U.audio.map((a,i)=>'<div class="les"><i>'+(i+1)+'</i><span>'+esc(a.name.replace(/\.mp3$/i,''))+'</span><a class="btn" target="_blank" rel="noopener" href="'+a.url+'">اسمع</a></div>').join(''):'<div class="empty">لا توجد عروض في هذه الوحدة</div>');
+ h+=U.lessons.length?U.lessons.map(l=>'<div class="les"><i>'+(l.n>=100?'G':l.n==999?'•':l.n)+'</i><span>'+esc(l.name)+'</span><a class="btn" target="_blank" rel="noopener" href="'+clean(l.ppt.url)+'">البوربوينت</a></div>').join(''):(U.audio.length?U.audio.map((a,i)=>'<div class="les"><i>'+(i+1)+'</i><span>'+esc(a.name.replace(/\.mp3$/i,''))+'</span><a class="btn" target="_blank" rel="noopener" href="'+clean(a.url)+'">اسمع</a></div>').join(''):'<div class="empty">لا توجد عروض في هذه الوحدة</div>');
  document.getElementById('main').innerHTML=h;
  let p='<h3>حزمة الوحدة</h3>';
- const row=(c,ch,t,arr)=>arr.map(a=>'<div class="pk" style="--c:'+c+'"><div class="ic">'+ch+'</div><span>'+t+'</span><a class="b" target="_blank" rel="noopener" href="'+a.url+'">فتح</a></div>').join('');
- p+=row('#ff8fa3','V','فيديو الوحدة',U.video)+row('#ffc94d','Q','المهمة الإلكترونية',U.etask)+row('#6ea8ff','D','غرفة النقاش',U.disc)+row('#b9a2ff','W','ورقة عمل',U.other)+(U.game?row('#4fe3d0','G','لعبة الكلمات',[{url:'games.html?k='+encodeURIComponent(U.game)}]):'');
- if(U.audio.length)p+='<details><summary>الملفات الصوتية ('+U.audio.length+')</summary><div class="tr">'+U.audio.map(a=>'<a target="_blank" rel="noopener" href="'+a.url+'">'+esc(a.name.replace(/\.mp3$/i,''))+'</a>').join('')+'</div></details>';
+ const row=(c,ch,t,arr)=>arr.map(a=>'<div class="pk" style="--c:'+c+'"><div class="ic">'+ch+'</div><span>'+t+'</span><a class="b" target="_blank" rel="noopener" href="'+clean(a.url)+'">فتح</a></div>').join('');
+ p+=vidBlock(U.video)+row('#ffc94d','Q','المهمة الإلكترونية',U.etask)+row('#6ea8ff','D','غرفة النقاش',U.disc)+row('#b9a2ff','W','ورقة عمل',U.other)+(U.game?row('#4fe3d0','G','لعبة الكلمات',[{url:'games.html?k='+encodeURIComponent(U.game)}]):'');
+ if(U.audio.length)p+='<details><summary>الملفات الصوتية ('+U.audio.length+')</summary><div class="tr">'+U.audio.map(a=>audRow(a)).join('')+'</div></details>';
  if(p==='<h3>حزمة الوحدة</h3>')p+='<div class="empty">لا توجد ملفات إضافية</div>';
  document.getElementById('pack').innerHTML=p;
 }
