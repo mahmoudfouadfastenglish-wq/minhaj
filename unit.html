@@ -242,6 +242,8 @@ function copyLesson(i){const l=U.lessons[i];const u=location.origin+'/minhaj/gra
 function showPpt(i){const box=document.getElementById('p'+i);if(box.dataset.open==='1'){box.innerHTML='';box.dataset.open='0';return;}
   const id=did(U.lessons[i].ppt&&U.lessons[i].ppt.url);box.dataset.open='1';
   box.innerHTML='<iframe class="slides" style="width:100%;height:420px;border:0;border-radius:12px" src="https://docs.google.com/presentation/d/'+id+'/embed?start=false&loop=false" allowfullscreen loading="lazy"></iframe>';}
+let QK={};
+function build(){
 let h='<div class="card" style="padding:24px"><div class="plan-h"><div><h1 style="margin:0;font-size:30px">خطة '+esc(U.label)+'</h1><p style="margin:6px 0 0;color:var(--mut,#93a3bd)">'+esc(G.name)+' · '+esc(S.label)+(U.title?' · <bdi dir="ltr">'+esc(U.title)+'</bdi>':'')+'</p></div>'+
   '<div class="act"><a class="btn sm" href="grade.html?g='+gid+'&s='+si+'&u='+ui+'">افتح الوحدة في المنصة</a><button class="btn sm" onclick="window.print()">اطبع الخطة</button></div></div>';
 if(U.video&&U.video.length){const v=U.video[0],d=v.drive||stream(v.url);
@@ -249,11 +251,15 @@ if(U.video&&U.video.length){const v=U.video[0],d=v.drive||stream(v.url);
 h+='<h3 style="margin:22px 0 10px">دروس الوحدة ('+U.lessons.length+')</h3>';
 h+=U.lessons.map((l,i)=>'<div class="lrow"><i>'+(l.n>=100?'G':l.n)+'</i><span>'+esc(l.name)+'</span><div class="act">'+
    (l.ppt&&l.ppt.url?'<button class="btn sm" onclick="showPpt('+i+')">اعرض العرض</button>':'')+
+   (QK['g'+gid+'-s'+(si+1)+'-u'+(ui+1)+'-l'+(i+1)]?'<a class="btn sm" href="practice.html?k=g'+gid+'-s'+(si+1)+'-u'+(ui+1)+'-l'+(i+1)+'&m=exam">اختبار إلكتروني</a><a class="btn sm" href="practice.html?k=g'+gid+'-s'+(si+1)+'-u'+(ui+1)+'-l'+(i+1)+'&m=cards">فلاش كاردز</a>':'')+
    '<button class="btn sm" onclick="copyLesson('+i+')">انسخ لينك الدرس</button></div></div><div id="p'+i+'"></div>').join('');
 if(U.game) h+='<div class="lrow" style="margin-top:12px"><i>G</i><span>لعبة كلمات الوحدة</span><div class="act"><a class="btn sm" href="games.html?k='+encodeURIComponent(U.game)+'">العب</a></div></div>';
 if(U.audio&&U.audio.length){h+='<h3 style="margin:22px 0 10px">الملفات الصوتية ('+U.audio.length+')</h3>'+
   U.audio.map(a=>'<div class="aud"><span>'+esc((a.name||'').replace(/\.mp3$/i,''))+'</span><audio controls preload="none" src="'+esc(stream(a.url))+'"></audio></div>').join('');}
 h+='</div>';
 document.getElementById('main').innerHTML=h;
-document.getElementById('pills').innerHTML=D.grades.map(x=>'<a class="g'+(x.g===G.g?' on':'')+'" href="grade.html?g='+x.g+'">'+x.g+'</a>').join('')+'<a class="g" href="search.html" title="بحث">⌕</a>';
+}
+build();
+fetch('practice.json').then(r=>r.json()).then(j=>{QK=j;build();}).catch(()=>{});
+const _pl=document.getElementById('pills');if(_pl)_pl.innerHTML=D.grades.map(x=>'<a class="g'+(x.g===G.g?' on':'')+'" href="grade.html?g='+x.g+'">'+x.g+'</a>').join('')+'<a class="g" href="search.html" title="بحث">⌕</a>';
 </script>
