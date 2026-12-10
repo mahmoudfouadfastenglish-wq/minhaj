@@ -1,0 +1,25 @@
+name: build-practice
+on:
+  push:
+    paths:
+      - '.github/workflows/build-practice.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: assemble
+        run: |
+          if [ ! -f practice.part1 ]; then echo "no parts, nothing to do"; exit 0; fi
+          cat practice.part1 practice.part2 > practice.json
+          python3 -c "import json;d=json.load(open('practice.json'));print('keys',len(d))"
+          rm -f practice.part1 practice.part2
+      - name: commit
+        run: |
+          git config user.name "minhaj-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "practice: assemble practice.json from parts" || echo "nothing to commit"
+          git push
