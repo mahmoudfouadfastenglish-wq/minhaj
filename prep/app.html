@@ -189,6 +189,7 @@ function route(){
   return renderLesson(p[0],p[1],p[2]);
 }
 window.addEventListener('hashchange',route);
+if(!location.hash) history.replaceState(null,'','#/g5');
 route();
 </script>
 </body></html>
