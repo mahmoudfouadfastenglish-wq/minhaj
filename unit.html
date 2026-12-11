@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>منهاج | وحدة</title><style>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Almarai:wght@700;800&family=Cairo:wght@700;900&display=swap" rel="stylesheet"><title>منهاج | وحدة</title><style>
 :root{
   --bg:#05091a; --surface:rgba(255,255,255,.045); --surface2:rgba(255,255,255,.075);
   --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.16);
@@ -187,9 +187,48 @@ audio{width:100%;max-width:420px;height:34px}
 .uc .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .uc .bg{font-size:11px;padding:2px 8px;border-radius:8px;background:var(--surface2);color:var(--mut)}
 .uc .bg.on{color:#0b1b33;background:var(--gold)}
-.fold{margin:26px 0 12px;font-size:22px;font-weight:800;color:var(--gold)}
+.fold{margin:26px 0 12px;font-size:24px;font-weight:800;color:#9df3e6}
 .min{margin:26px 0 10px;font-size:22px;font-weight:800;color:var(--teal)}
-</style></head><body><header class="top"><a class="logo" href="index.html"><div class="mark">م</div><div>منهاج<small>منصة التحاضير للصفوف <bdi dir="ltr">5-12</bdi></small></div></a><div class="pills"><a class="g" href="grade.html?g=5&s=s1">5</a><a class="g" href="grade.html?g=6&s=s1">6</a><a class="g" href="grade.html?g=7&s=s1">7</a><a class="g" href="grade.html?g=8&s=s1">8</a><a class="g" href="grade.html?g=9&s=s1">9</a><a class="g" href="grade.html?g=10&s=s1">10</a><a class="g" href="grade.html?g=11&s=s1">11</a><a class="g" href="grade.html?g=12&s=s1">12</a><a class="g" href="search.html" title="بحث في المنصة">⌕</a></div></header><div class="wrap" id="root"></div><footer style="padding:26px 20px;color:var(--mut);font-size:14px;text-align:center">منصة التحاضير للصفوف <bdi dir="ltr">5-12</bdi> · Fast English | Mr. Mahmoud Fouad</footer><script src="mn.js?v=20261211a"></script><script>
+.wrap{max-width:none!important;width:100%!important;padding:22px 26px 28px!important}
+.hero2{text-align:center;padding:56px 12px 10px}
+.brandrow{display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap}
+.brandmark{display:block}
+.brandmark svg{width:clamp(88px,13vw,170px);height:auto;filter:drop-shadow(0 0 26px rgba(94,231,212,.35))}
+.lgslog{font-size:10px;color:#9fb0c9;margin-top:2px;max-width:78px;line-height:1.25}
+.brand{font-size:clamp(70px,16vw,190px);line-height:.95;margin:0;font-weight:900;letter-spacing:.06em;
+ background:linear-gradient(180deg,#ffffff 0%,#9df3e6 45%,#7fb2ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 26px rgba(94,231,212,.42)) drop-shadow(0 8px 34px rgba(138,180,255,.30))}
+.teacher{font-size:clamp(26px,4.6vw,54px);margin:34px 0 0;font-weight:900;letter-spacing:.5px;
+ background:linear-gradient(180deg,#ffffff 0%,#e6f2ff 50%,#b9d4ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 16px rgba(138,180,255,.28))}
+.school{margin:14px 0 0;font-size:clamp(15px,2.1vw,20px);color:var(--mut);letter-spacing:.3px}
+.slogan-ar{margin:18px 0 0;font-size:clamp(15px,2.2vw,21px);color:#eaf1ff;font-weight:700}
+.slogan-en{margin:4px 0 0;font-size:clamp(12px,1.7vw,15px);color:var(--mut);direction:ltr;letter-spacing:.6px}
+.folders{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:34px auto 8px;max-width:none;width:100%}
+@media(max-width:640px){.folders{grid-template-columns:1fr}}
+.fcard{display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 22px;border-radius:30px;border:1px solid rgba(157,243,230,.25);
+ background:linear-gradient(160deg,rgba(94,231,212,.13),rgba(138,180,255,.09));box-shadow:0 18px 50px rgba(0,0,0,.38)}
+.fcard .fi{font-size:34px}
+.fcard .fn{font-size:clamp(26px,3.8vw,40px);font-weight:800;color:#9df3e6;font-family:"Almarai","Cairo","Noto Kufi Arabic",Tahoma,sans-serif;letter-spacing:0}
+.fold,.min{font-family:"Almarai","Cairo","Noto Kufi Arabic",Tahoma,sans-serif}
+.gc .t,.brand,.teacher,.school,.slogan-ar,.lgtxt{font-family:"Almarai","Cairo","Noto Kufi Arabic",Tahoma,sans-serif}
+.fcard .fs{font-size:14px;color:var(--mut)}
+.logos{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:nowrap;margin:30px 0 6px;overflow-x:auto;padding:4px}
+.lg{flex:none;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;border:1px solid var(--line2);
+ background:var(--surface2);transition:transform .15s ease,box-shadow .15s ease}
+.lg:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.lg svg{width:34px;height:34px;display:block}
+.lgtxt{font-size:11px;color:var(--mut);margin-top:6px}
+.lgi{display:flex;flex-direction:column;align-items:center}
+.hero2 .chip b{color:#9df3e6}
+header.top .mark{background:linear-gradient(140deg,#ffffff,#9df3e6 55%,#7fb2ff)!important;color:#06232b!important;box-shadow:0 0 22px rgba(94,231,212,.35)}
+header.top .logo small{color:#9df3e6}
+
+/* search icon: plain icon, not a grade chip */
+.gs{display:grid;place-items:center;width:34px;height:46px;flex:none;color:#9fb0c9;background:transparent;border:0;transition:.18s}
+.gs:hover{color:#fff}
+.gs svg{display:block}
+</style></head><body><header class="top"><a class="logo" href="index.html"><div class="mark">م</div><div>منهاج<small>منصة التحاضير للصفوف <bdi dir="ltr">5-12</bdi></small></div></a><div class="pills"><a class="g" href="grade.html?g=5&s=s1">5</a><a class="g" href="grade.html?g=6&s=s1">6</a><a class="g" href="grade.html?g=7&s=s1">7</a><a class="g" href="grade.html?g=8&s=s1">8</a><a class="g" href="grade.html?g=9&s=s1">9</a><a class="g" href="grade.html?g=10&s=s1">10</a><a class="g" href="grade.html?g=11&s=s1">11</a><a class="g" href="grade.html?g=12&s=s1">12</a><a class="gs" href="search.html" title="بحث في المنصة" aria-label="بحث"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="M15.8 15.8l4.4 4.4"/></svg></a></div></header><div class="wrap" id="root"></div><footer style="padding:26px 20px;color:var(--mut);font-size:14px;text-align:center">منصة التحاضير للصفوف <bdi dir="ltr">5-12</bdi> · Fast English | Mr. Mahmoud Fouad</footer><script src="mn.js?v=20261211a"></script><script>
 const MN=window.MN;const P=new URLSearchParams(location.search);
 const id=P.get("u")||"5-1-1";
 let G=null,S=null,U=null;
