@@ -197,9 +197,10 @@ document.title="منهاج | "+G.name;
 let si=G.sem.findIndex(s=>s.key===skey); if(si<0)si=0;
 const S=G.sem[si];
 let prep=0,pp=0,gg=0;
-for(const U of S.units){const p=U.sections.find(x=>x.id==="prep");if(p&&p.items.length)prep+=U.n;
-  const q=U.sections.find(x=>x.id==="ppt");if(q&&(q.groups||[]).length)pp++;
-  const gm=U.sections.find(x=>x.id==="games");if(gm&&gm.items&&gm.items.length)gg++;}
+const psum=p=>p?p.items.reduce((a,it)=>a+(parseInt(it.m)||0),0):0;
+for(const U of S.units){const p=U.sections.find(x=>x.id==="prep");if(p&&p.items.length)prep+=psum(p);
+  const q=U.sections.find(x=>x.id==="ppt");if(q&&q.items&&q.items.length)pp++;
+  const gm=U.sections.find(x=>x.id==="scorm");if(gm&&gm.items&&gm.items.length)gg++;}
 let h='<div class="crumb"><a href="index.html">الرئيسية</a> / '+G.name+' / '+S.label+'</div>';
 h+='<div class="hero" style="text-align:right;padding:22px 28px"><h1 style="font-size:30px">'+G.name+'</h1><p>'+S.label+'</p><div class="stats"><span class="chip">وحدات <b>'+S.units.length+'</b></span><span class="chip">تحاضير <b>'+prep+'</b></span><span class="chip">عروض <b>'+pp+'</b></span><span class="chip">ألعاب <b>'+gg+'</b></span></div></div>';
 h+='<div class="tabs">'+G.sem.map((s,i)=>'<a class="tab'+(i===si?' on':'')+'" href="grade.html?g='+g+'&s='+s.key+'">'+s.label+'</a>').join("")+'</div>';
@@ -207,10 +208,10 @@ h+='<h3 style="margin-top:22px">الوحدات</h3>';
 for(const U of S.units){
   const p=U.sections.find(x=>x.id==="prep");
   const q=U.sections.find(x=>x.id==="ppt");
-  const gm=U.sections.find(x=>x.id==="games");
+  const gm=U.sections.find(x=>x.id==="scorm");
   h+='<a class="uc" href="unit.html?u='+U.id+'"><div><div class="lbl">'+U.label+'</div>'+(U.title?'<div class="ttl">'+U.title+'</div>':'')+
      '<div class="badges"><span class="bg'+(p&&p.items.length?' on':'')+'">تحضير'+(p&&p.items.length?' '+U.n+' درس':'')+'</span>'+
-     '<span class="bg'+(q&&(q.groups||[]).length?' on':'')+'">باوربوينت</span>'+
+     '<span class="bg'+(q&&q.items&&q.items.length?' on':'')+'">باوربوينت</span>'+
      '<span class="bg'+(gm&&gm.items&&gm.items.length?' on':'')+'">ألعاب</span></div></div><div style="font-size:26px;color:var(--mut)">←</div></a>';
 }
 const MIN=[];
