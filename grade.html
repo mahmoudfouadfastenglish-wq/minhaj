@@ -273,4 +273,4 @@ if(MIN.length){
   h+='<div class="note" style="border:1px solid var(--line);border-radius:14px;margin-top:8px">روابط مباشرة من موقع الوزارة (ict.moe.gov.om/TeacherBook). مفيش نسخ مرفوعة عندنا.</div>';
 } else h+='<div class="sec"><div class="sempty">مفيش ملفات إنجليزي على موقع الوزارة لهذا الصف.</div></div>';
 document.getElementById("root").innerHTML=h;
-</script></body></html>
+</script><script id="live-counts">(async()=>{try{const I=await (await fetch("prep/data/index.json",{cache:"no-store"})).json();const q=new URLSearchParams(location.search);const g=q.get("g")||"5",k=q.get("s")||"s1";const r=I.grades["g"+g];if(!r||!r.sem||!r.sem[k])return;const c=document.querySelectorAll(".stats .chip");if(c[0])c[0].innerHTML="وحدات <b>"+r.sem[k].units+"</b>";if(c[1])c[1].innerHTML="تحاضير <b>"+r.sem[k].lessons+"</b>";}catch(e){}})();</script></body></html>
