@@ -190,6 +190,10 @@ audio{width:100%;max-width:420px;height:34px}
 .fold{margin:26px 0 12px;font-size:22px;font-weight:800;color:var(--gold)}
 .min{margin:26px 0 10px;font-size:22px;font-weight:800;color:var(--teal)}
 .hero2{text-align:center;padding:46px 20px 10px}
+.brandrow{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.brandmark{display:block}
+.brandmark svg{width:clamp(60px,9vw,110px);height:auto;filter:drop-shadow(0 0 24px rgba(255,207,92,.5))}
+.lgslog{font-size:10px;color:#9fb0c9;margin-top:2px;max-width:78px;line-height:1.25}
 .brand{font-size:clamp(64px,15vw,168px);line-height:.95;margin:0;font-weight:900;letter-spacing:-2px;
  background:linear-gradient(180deg,#fff8e1 0%,#ffcf5c 42%,#ffa63d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
  filter:drop-shadow(0 0 26px rgba(255,207,92,.45)) drop-shadow(0 6px 30px rgba(255,166,61,.30))}
@@ -215,7 +219,7 @@ audio{width:100%;max-width:420px;height:34px}
 .lgi{display:flex;flex-direction:column;align-items:center}
 </style></head><body><header class="top"><a class="logo" href="index.html"><div class="mark">م</div><div>منهاج<small>منصة التحاضير للصفوف <bdi dir="ltr">5-12</bdi></small></div></a><div class="pills"><a class="g" href="grade.html?g=5&s=s1">5</a><a class="g" href="grade.html?g=6&s=s1">6</a><a class="g" href="grade.html?g=7&s=s1">7</a><a class="g" href="grade.html?g=8&s=s1">8</a><a class="g" href="grade.html?g=9&s=s1">9</a><a class="g" href="grade.html?g=10&s=s1">10</a><a class="g" href="grade.html?g=11&s=s1">11</a><a class="g" href="grade.html?g=12&s=s1">12</a><a class="g" href="search.html" title="بحث في المنصة">⌕</a></div></header><div class="wrap">
 <section class="hero2">
-<h1 class="brand">منهاج</h1>
+<div class="brandrow"><span class="brandmark" id="brandmark"></span><h1 class="brand">منهاج</h1></div>
 <h2 class="teacher" dir="ltr">Mr. Mahmoud Fouad</h2>
 <div class="school" id="school"></div>
 <p class="slogan-ar" id="sloganAr"></p>
@@ -228,26 +232,27 @@ audio{width:100%;max-width:420px;height:34px}
 const MN=window.MN;
 /* ===== الإعدادات اللي تتغير من مكان واحد ===== */
 const SCHOOL="Abdullah bin Omar School";
-const SLOGAN_AR="تحاضير جاهزة، وعروض، وألعاب، واختبارات — من الدرس للنور في خطوة.";
-const SLOGAN_EN="Ready lesson plans, decks, games and tests - from the lesson to Noor in one step.";
+const SLOGAN_AR="كل ما يحتاجه المعلم في مكان واحد";
+const SLOGAN_EN="Everything a teacher needs, in one place.";
 const LINKS=[
  {k:"منهاج",u:"index.html",c:"mn"},
  {k:"يوتيوب",u:"https://www.youtube.com/@FastEnglishMahmoud",c:"yt"},
  {k:"إنستجرام",u:"https://www.instagram.com/mahmoudfouadfastenglish/",c:"ig"},
  {k:"تيك توك",u:"https://www.tiktok.com/@mahmoudfouad.fast",c:"tt"},
- {k:"البوابة",u:"https://mahmoudfouadfastenglish-wq.github.io/mahmoud-fouad-english/",c:"bw"}
+ {k:"البوابة",u:"https://mahmoudfouadfastenglish-wq.github.io/mahmoud-fouad-english/",c:"bw",s:"كل تدريب بيفرق"}
 ];
 const SVG={
- mn:'<svg viewBox="0 0 48 48"><defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#ffcf5c"/><stop offset="1" stop-color="#ffa63d"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#gm)"/><text x="24" y="33" text-anchor="middle" font-family="Noto Kufi Arabic,Tahoma,sans-serif" font-size="26" font-weight="900" fill="#0b1b33">م</text></svg>',
- bw:'<svg viewBox="0 0 48 48"><defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ee7d4"/><stop offset="1" stop-color="#8ab4ff"/></linearGradient></defs><path d="M8 42V20a16 16 0 0 1 32 0v22h-8V20a8 8 0 0 0-16 0v22z" fill="url(#gb)"/><rect x="21" y="24" width="6" height="18" rx="3" fill="#0b1b33"/></svg>',
+ mn:'<svg viewBox="0 0 48 48"><path d="M24 11C18.5 7.4 10.6 7.2 4 9.4v27.2c6.6-2.2 14.5-2 20 1.6 5.5-3.6 13.4-3.8 20-1.6V9.4C37.4 7.2 29.5 7.4 24 11z" fill="#ffcf5c"/><path d="M24 11.6v25.4" stroke="#0b1b33" stroke-width="3" stroke-linecap="round"/><path d="M11 16.5c2.6-.5 5.2-.5 7.6.2M11 22c2.6-.5 5.2-.5 7.6.2M29.4 16.7c2.4-.7 5-.7 7.6-.2M29.4 22.2c2.4-.7 5-.7 7.6-.2" stroke="#0b1b33" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".85"/></svg>',
+ bw:'<svg viewBox="0 0 48 48"><path d="M7 41V22a17 17 0 0 1 34 0v19h-9.6V22a7.4 7.4 0 0 0-14.8 0v19z" fill="#ffcf5c"/><path d="M18.5 24.5l4.6 4.6 9.2-9.2" stroke="#0b1b33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
  yt:'<svg viewBox="0 0 48 48"><rect x="3" y="9" width="42" height="30" rx="9" fill="#ff3b30"/><path d="M20 17l12 7-12 7z" fill="#fff"/></svg>',
  ig:'<svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="12" fill="none" stroke="#ff9db1" stroke-width="4"/><circle cx="24" cy="24" r="9" fill="none" stroke="#ff9db1" stroke-width="4"/><circle cx="35" cy="13" r="3" fill="#ff9db1"/></svg>',
  tt:'<svg viewBox="0 0 48 48"><path d="M30 4h6c1 6 5 9 10 10v7c-4 0-8-1-11-3v15a13 13 0 1 1-13-13c1 0 2 0 3 .4v7a6 6 0 1 0 5 6z" fill="#5ee7d4"/></svg>'
 };
+document.getElementById("brandmark").innerHTML=SVG.mn;
 document.getElementById("school").textContent=SCHOOL;
 document.getElementById("sloganAr").textContent=SLOGAN_AR;
 document.getElementById("sloganEn").textContent=SLOGAN_EN;
-document.getElementById("logos").innerHTML=LINKS.map(l=>'<a class="lgi" href="'+l.u+'" target="'+(l.u.startsWith("http")?"_blank":"_self")+'" rel="noopener"><span class="lg">'+SVG[l.c]+'</span><span class="lgtxt">'+l.k+'</span></a>').join("");
+document.getElementById("logos").innerHTML=LINKS.map(l=>'<a class="lgi" href="'+l.u+'" target="'+(l.u.startsWith("http")?"_blank":"_self")+'" rel="noopener"><span class="lg">'+SVG[l.c]+'</span><span class="lgtxt">'+l.k+'</span>'+(l.s?'<span class="lgslog">'+l.s+'</span>':'')+'</a>').join("");
 let tu=0,tp=0,tp2=0,tg=0,tm=0;
 const bySem={};
 for(const G of MN.grades){G.sem.forEach((S,i)=>{bySem[i]=bySem[i]||{label:S.label,grades:[]};bySem[i].grades.push({g:G.g,name:G.name,sem:S});});}
