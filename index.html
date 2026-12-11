@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>منهاج | منصة التحاضير للصفوف 5-12</title><style>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet"><title>منهاج | منصة التحاضير للصفوف 5-12</title><style>
 :root{
   --bg:#05091a; --surface:rgba(255,255,255,.045); --surface2:rgba(255,255,255,.075);
   --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.16);
@@ -189,15 +189,16 @@ audio{width:100%;max-width:420px;height:34px}
 .uc .bg.on{color:#0b1b33;background:var(--gold)}
 .fold{margin:26px 0 12px;font-size:22px;font-weight:800;color:var(--gold)}
 .min{margin:26px 0 10px;font-size:22px;font-weight:800;color:var(--teal)}
-.hero2{text-align:center;padding:46px 20px 10px}
-.brandrow{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.wrap{max-width:none!important;width:100%!important;padding:22px 26px 28px!important}
+.hero2{text-align:center;padding:56px 12px 10px}
+.brandrow{display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap}
 .brandmark{display:block}
-.brandmark svg{width:clamp(60px,9vw,110px);height:auto;filter:drop-shadow(0 0 24px rgba(255,207,92,.5))}
+.brandmark svg{width:clamp(88px,13vw,170px);height:auto;filter:drop-shadow(0 0 28px rgba(255,207,92,.55))}
 .lgslog{font-size:10px;color:#9fb0c9;margin-top:2px;max-width:78px;line-height:1.25}
-.brand{font-size:clamp(64px,15vw,168px);line-height:.95;margin:0;font-weight:900;letter-spacing:-2px;
+.brand{font-size:clamp(70px,16vw,190px);line-height:.95;margin:0;font-weight:900;letter-spacing:.06em;
  background:linear-gradient(180deg,#fff8e1 0%,#ffcf5c 42%,#ffa63d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
  filter:drop-shadow(0 0 26px rgba(255,207,92,.45)) drop-shadow(0 6px 30px rgba(255,166,61,.30))}
-.teacher{font-size:clamp(26px,4.6vw,54px);margin:14px 0 0;font-weight:900;letter-spacing:.5px;
+.teacher{font-size:clamp(26px,4.6vw,54px);margin:34px 0 0;font-weight:900;letter-spacing:.5px;
  background:linear-gradient(180deg,#ffffff 0%,#cfe4ff 55%,#8ab4ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
  filter:drop-shadow(0 0 18px rgba(138,180,255,.35))}
 .school{margin:14px 0 0;font-size:clamp(15px,2.1vw,20px);color:var(--mut);letter-spacing:.3px}
@@ -208,7 +209,9 @@ audio{width:100%;max-width:420px;height:34px}
 .fcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 20px;border-radius:28px;border:1px solid var(--line2);
  background:linear-gradient(160deg,rgba(255,207,92,.14),rgba(138,180,255,.07));box-shadow:0 18px 50px rgba(0,0,0,.35)}
 .fcard .fi{font-size:34px}
-.fcard .fn{font-size:clamp(24px,3.4vw,34px);font-weight:900;color:var(--gold)}
+.fcard .fn{font-size:clamp(26px,3.8vw,40px);font-weight:900;color:var(--gold);font-family:"Cairo","Tajawal","Noto Kufi Arabic",Tahoma,sans-serif;letter-spacing:0}
+.fold,.min{font-family:"Cairo","Tajawal","Noto Kufi Arabic",Tahoma,sans-serif}
+.gc .t,.brand,.teacher,.school,.slogan-ar,.lgtxt{font-family:"Cairo","Tajawal","Noto Kufi Arabic",Tahoma,sans-serif}
 .fcard .fs{font-size:14px;color:var(--mut)}
 .logos{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:nowrap;margin:30px 0 6px;overflow-x:auto;padding:4px}
 .lg{flex:none;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;border:1px solid var(--line2);
@@ -235,11 +238,9 @@ const SCHOOL="Abdullah bin Omar School";
 const SLOGAN_AR="كل ما يحتاجه المعلم في مكان واحد";
 const SLOGAN_EN="Everything a teacher needs, in one place.";
 const LINKS=[
- {k:"منهاج",u:"index.html",c:"mn"},
  {k:"يوتيوب",u:"https://www.youtube.com/@FastEnglishMahmoud",c:"yt"},
  {k:"إنستجرام",u:"https://www.instagram.com/mahmoudfouadfastenglish/",c:"ig"},
- {k:"تيك توك",u:"https://www.tiktok.com/@mahmoudfouad.fast",c:"tt"},
- {k:"البوابة",u:"https://mahmoudfouadfastenglish-wq.github.io/mahmoud-fouad-english/",c:"bw",s:"كل تدريب بيفرق"}
+ {k:"تيك توك",u:"https://www.tiktok.com/@mahmoudfouad.fast",c:"tt"}
 ];
 const SVG={
  mn:'<svg viewBox="0 0 48 48"><path d="M24 11C18.5 7.4 10.6 7.2 4 9.4v27.2c6.6-2.2 14.5-2 20 1.6 5.5-3.6 13.4-3.8 20-1.6V9.4C37.4 7.2 29.5 7.4 24 11z" fill="#ffcf5c"/><path d="M24 11.6v25.4" stroke="#0b1b33" stroke-width="3" stroke-linecap="round"/><path d="M11 16.5c2.6-.5 5.2-.5 7.6.2M11 22c2.6-.5 5.2-.5 7.6.2M29.4 16.7c2.4-.7 5-.7 7.6-.2M29.4 22.2c2.4-.7 5-.7 7.6-.2" stroke="#0b1b33" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".85"/></svg>',
