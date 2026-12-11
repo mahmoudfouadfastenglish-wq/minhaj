@@ -293,6 +293,17 @@ function showSlides(i){
 window.go=go;window.copyLink=copyLink;window.copyUnit=copyUnit;window.downloadAll=downloadAll;window.showSlides=showSlides;
 render();
 </script><script>
+/* أقسام الصف — لإضافة قسم جديد: ضيف سطر في ARRAY ده وبس، الصفحة بتبنيه لوحدها */
+var SECTIONS=[
+ {k:'prep',   name:'التحاضير'},
+ {k:'ppt',    name:'الباوربوينت'},
+ {k:'scorm',  name:'ألعاب SCORM'},
+ {k:'kahoot', name:'ألعاب كاهوت'},
+ {k:'canva',  name:'ألعاب كانفا'},
+ {k:'tasks',  name:'مهام إلكترونية (نور)'},
+ {k:'rooms',  name:'غرف نقاش (نور)'},
+ {k:'moe',    name:'مصادر الوزارة', link:'https://ict.moe.gov.om/TeacherBook/'}
+];
 (function(){
 var P1={5:41,6:22,7:32,8:28,9:16,10:60,11:9,12:14};
 var P2={5:0,6:0,7:0,8:0,9:0,10:15,11:0,12:2};
@@ -301,21 +312,15 @@ var g=parseInt(q.get('g')||'5',10); var t=q.get('t')==='2'?2:1;
 var n=(t===2?P2:P1)[g]||0;
 var w=document.querySelector('.wrap'); if(!w) return;
 var box=document.createElement('div'); box.className='card'; box.style.margin='0 0 18px';
-var row=function(title,val,link,soon){
-  var right = link ? '<a href="'+link+'" target="_blank" rel="noopener" style="background:#ffcf5c;color:#0b1b33;font-weight:800;border-radius:10px;padding:8px 14px;text-decoration:none;font-size:14px">افتح</a>'
-                   : (soon ? '<span style="color:#9fb0c9;font-weight:700;font-size:14px">قيد الإعداد</span>'
-                           : '<span style="color:#ffcf5c;font-weight:800;font-size:14px">'+val+'</span>');
-  return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08)"><span style="font-weight:700">'+title+'</span>'+right+'</div>';
-};
 var html='<div style="font-weight:800;font-size:18px;margin-bottom:6px">أقسام الصف — الفصل '+(t===2?'الثاني':'الأول')+'</div>';
-html+=row('التحاضير', n, n?('prep/app.html#/g'+g):null, !n);
-html+=row('الباوربوينت','',null,true);
-html+=row('ألعاب SCORM','',null,true);
-html+=row('ألعاب كاهوت','',null,true);
-html+=row('ألعاب كانفا','',null,true);
-html+=row('مهام إلكترونية (نور)','',null,true);
-html+=row('غرف نقاش (نور)','',null,true);
-html+=row('مجلد القواعد (موقع الوزارة)','','https://ict.moe.gov.om/TeacherBook/',false);
+SECTIONS.forEach(function(s){
+  var right;
+  if(s.k==='prep'){ right = n ? '<a href="prep/app.html#/g'+g+'" style="background:#ffcf5c;color:#0b1b33;font-weight:800;border-radius:10px;padding:8px 14px;text-decoration:none;font-size:14px">'+n+' تحضير — افتح</a>'
+                              : '<span style="color:#9fb0c9;font-weight:700;font-size:14px">قيد الإعداد</span>'; }
+  else if(s.link){ right = '<a href="'+s.link+'" target="_blank" rel="noopener" style="background:#ffcf5c;color:#0b1b33;font-weight:800;border-radius:10px;padding:8px 14px;text-decoration:none;font-size:14px">افتح</a>'; }
+  else { right = '<span style="color:#9fb0c9;font-weight:700;font-size:14px">قيد الإعداد</span>'; }
+  html+='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08)"><span style="font-weight:700">'+s.name+'</span>'+right+'</div>';
+});
 box.innerHTML=html;
 w.insertBefore(box,w.firstChild);})();
 </script></body></html>
