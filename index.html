@@ -270,7 +270,9 @@ document.getElementById("c-min").textContent=tm;
 let big="";
 for(const k of Object.keys(bySem).sort()){const F=bySem[k];
   const uu=F.grades.reduce((a,X)=>a+X.sem.units.length,0);
-  big+='<a class="fcard" href="#sem-'+k+'"><span class="fi">'+(k==="0"?"📘":"📗")+'</span><span class="fn">'+F.label+'</span><span class="fs">'+F.grades.length+' صفوف · '+uu+' وحدة</span></a>';
+  const fic=(k==="0")?'<svg viewBox="0 0 48 48" width="34" height="34"><path d="M4 12a4 4 0 0 1 4-4h10a5 5 0 0 1 5 5v25a6 6 0 0 0-6-6H4z" fill="#ffcf5c"/><path d="M44 12a4 4 0 0 0-4-4H30a5 5 0 0 0-5 5v25a6 6 0 0 1 6-6h13z" fill="#ffa63d"/></svg>'
+    :'<svg viewBox="0 0 48 48" width="34" height="34"><path d="M4 12a4 4 0 0 1 4-4h10a5 5 0 0 1 5 5v25a6 6 0 0 0-6-6H4z" fill="#5ee7d4"/><path d="M44 12a4 4 0 0 0-4-4H30a5 5 0 0 0-5 5v25a6 6 0 0 1 6-6h13z" fill="#8ab4ff"/></svg>';
+  big+='<a class="fcard" href="#sem-'+k+'"><span class="fi">'+fic+'</span><span class="fn">'+F.label+'</span><span class="fs">'+F.grades.length+' صفوف · '+uu+' وحدة</span></a>';
 }
 document.getElementById("foldbig").innerHTML=big;
 let h="";
