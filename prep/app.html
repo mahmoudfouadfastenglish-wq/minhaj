@@ -33,11 +33,16 @@ button:active{transform:translateY(1px)}
 .chip{background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.42);border-radius:999px;padding:7px 15px;font-size:13.5px;color:#fff;font-weight:600}
 .chip b{color:#FFD79A;font-weight:800}
 nav{position:sticky;top:0;z-index:20;background:rgba(4,38,44,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.12)}
-nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:11px 16px}
+nav .wrap{display:flex;gap:8px;padding:11px 16px;flex-wrap:wrap;justify-content:flex-start}
+nav .wrap.scroll{flex-wrap:nowrap;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:thin;
+ scrollbar-color:rgba(240,162,75,.7) rgba(255,255,255,.12)}
+nav .wrap.scroll::-webkit-scrollbar{height:6px}
+nav .wrap.scroll::-webkit-scrollbar-thumb{background:rgba(240,162,75,.7);border-radius:999px}
+nav .wrap.scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.12);border-radius:999px}
 nav a{white-space:nowrap;text-decoration:none;color:#EAF6F8;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
  border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
 nav a:hover,nav a.on{background:rgba(240,162,75,.22);border-color:rgba(240,162,75,.55);color:#fff}
-main{padding:24px 0 10px}
+main{padding:30px 0 10px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .tile{display:block;text-decoration:none;background:#fff;color:var(--ink);border-radius:16px;padding:16px 18px;
  box-shadow:0 22px 45px rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.7);transition:transform .18s,box-shadow .18s}
@@ -46,9 +51,9 @@ main{padding:24px 0 10px}
  background:linear-gradient(135deg,#F0A24B,#D97706);color:#2A1602;font-weight:900;font-size:14px;margin-inline-end:8px}
 .tile h3{margin:0 0 4px;font-size:16px;color:var(--teal)}
 .tile p{margin:0;color:#4B6570;font-size:13.5px}
-.card{background:#fff;color:var(--ink);border-radius:18px;margin:0 0 20px;overflow:hidden;
+.card{background:#fff;color:var(--ink);border-radius:18px;margin:0 0 22px;overflow:hidden;
  box-shadow:0 26px 55px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.6);
- opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;scroll-margin-top:86px}
+ opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;scroll-margin-top:132px}
 .card.in{opacity:1;transform:none}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;
  background:linear-gradient(90deg,#0F5560,#13707E 60%,#0F5560);border-bottom:3px solid var(--copper)}
@@ -76,6 +81,8 @@ tbody tr:nth-child(even) td{background:var(--soft)}
 .crumb a{color:#FFD79A;text-decoration:none;font-weight:700}
 footer{color:#9FC4CB;font-size:12.5px;text-align:center;padding:26px 16px 34px}
 .empty{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.3);border-radius:16px;padding:22px;color:#DCEFF2}
+@media(max-width:760px){nav .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+ .card{scroll-margin-top:150px}}
 @media(max-width:640px){h1{font-size:22px}.card-head{flex-direction:column;align-items:stretch}.copy{width:100%}.actions button{width:100%}}
 @media(prefers-reduced-motion:reduce){.card{opacity:1;transform:none;transition:none}}
 </style>
