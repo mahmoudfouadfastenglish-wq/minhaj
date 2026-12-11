@@ -1,8 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>منهاج | خطة الوحدة</title>
-<style>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>منهاج | وحدة</title><style>
 :root{
   --bg:#05091a; --surface:rgba(255,255,255,.045); --surface2:rgba(255,255,255,.075);
   --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.16);
@@ -168,99 +164,52 @@ footer b{display:block;color:var(--gold);font-size:18px;margin-top:6px;font-fami
   .u{font-size:16px;padding:12px 14px;min-height:54px}
 }
 
-.vid{margin:14px 0}
-.vid iframe{width:100%;max-width:680px;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block}
-.vidrow{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:8px;font-size:14px;color:#9fb0d0}
-.vidrow a,.aud a{color:#4fe3d0;text-decoration:none}
-.aud{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)}
 
-/* --- v3 additions --- */
-.vwrap{margin:0 0 18px}
-.vwrap video{width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;border-radius:20px;display:block;background:#000;box-shadow:0 14px 34px rgba(0,0,0,.45)}
-.vfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;position:relative;z-index:1}
-.vfoot a{color:var(--mut);font-size:14px;border-bottom:1px dashed rgba(255,255,255,.25)}
-.aud{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:8px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
-.aud span{flex:1 1 120px;font-size:16px;direction:ltr;text-align:left;color:var(--ink);font-weight:600}
-.aud audio{width:min(100%,320px);height:40px}
-.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.act .btn{min-height:44px;padding:0 16px;font-size:15px}
-.act .btn.sm{background:rgba(255,255,255,.08);color:var(--gold);box-shadow:none;border:1px solid var(--line)}
-.plan{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 0}
-.plan .p{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px;color:var(--mut)}
-.plan .p b{color:var(--gold)}
-.slides{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:18px;margin-top:12px;background:#000}
-.toast{position:fixed;inset-inline:0;bottom:26px;margin:auto;width:max-content;max-width:90vw;background:rgba(10,22,48,.96);
-  color:var(--gold);border:1px solid rgba(255,207,92,.45);border-radius:14px;padding:12px 22px;font-weight:800;
-  opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:99}
-.toast.on{opacity:1;transform:none}
-</style>
-<style>
-.sbar{display:flex;gap:10px;align-items:center;margin:0 0 18px}
-.sbar input{flex:1;padding:16px 20px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:#101f3a;color:#fff;font-size:18px;font-family:inherit;outline:none}
-.sbar input:focus{border-color:var(--gold,#ffcf5c)}
-.sbar .cnt{color:var(--mut,#93a3bd);font-size:14px;white-space:nowrap}
-.res{display:flex;flex-direction:column;gap:10px}
-.r{display:flex;align-items:center;gap:14px;background:#12213d;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;text-decoration:none;color:#eaf1ff}
-.r:hover{border-color:var(--gold,#ffcf5c);transform:translateY(-1px)}
-.r .t{flex:1;min-width:0}
-.r .t b{display:block;font-size:16px}
-.r .t small{color:var(--mut,#93a3bd);font-size:13px}
-.r .k{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,207,92,.14);color:var(--gold,#ffcf5c);white-space:nowrap}
-.r mark{background:rgba(255,207,92,.3);color:#fff;border-radius:4px;padding:0 2px}
-.empty{color:var(--mut,#93a3bd);text-align:center;padding:40px 0}
-.plan-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.lrow{display:flex;align-items:center;gap:12px;background:#12213d;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;margin-bottom:8px}
-.lrow i{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--gold,#ffcf5c);color:#0b1b33;font-weight:800;font-style:normal;display:grid;place-items:center}
-.lrow span{flex:1;font-weight:700;direction:ltr;text-align:right}
-.lrow .act{display:flex;gap:8px;flex-wrap:wrap}
-@media print{
-  body{background:#fff;color:#111}
-  .top,.sbar,.act,.vwrap,footer{display:none!important}
-  .card,.lrow{background:#fff;border-color:#ccc;color:#111}
-  .lrow span{color:#111}
+.sec{margin:0 0 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.sec>h2{margin:0;padding:14px 20px;font-size:18px;font-weight:700;color:var(--gold);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sec>h2 .cnt{font-size:13px;color:var(--mut);font-weight:400}
+.sec .bd{padding:8px 0}
+.row{display:flex;align-items:center;gap:12px;padding:11px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
+.row:last-child{border-bottom:0}
+.row a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row a:hover{color:var(--gold)}
+.row .m{font-size:12px;color:var(--mut);background:var(--surface2);border-radius:8px;padding:2px 9px;flex:none}
+.grp{padding:10px 20px 4px;font-size:13px;color:var(--mut)}
+.sempty{padding:16px 20px;color:var(--mut);font-size:15px}
+.sempty b{color:var(--gold2);font-weight:700}
+.note{padding:10px 20px;font-size:13px;color:var(--mut);border-top:1px solid rgba(255,255,255,.05)}
+audio{width:100%;max-width:420px;height:34px}
+.crumb{padding:14px 4px;color:var(--mut);font-size:14px}
+.crumb a{color:var(--blue)}
+.uc{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin:0 0 12px}
+.uc .lbl{font-weight:700;font-size:19px}
+.uc .ttl{color:var(--mut);font-size:14px;direction:ltr;text-align:right}
+.uc .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.uc .bg{font-size:11px;padding:2px 8px;border-radius:8px;background:var(--surface2);color:var(--mut)}
+.uc .bg.on{color:#0b1b33;background:var(--gold)}
+.fold{margin:26px 0 12px;font-size:22px;font-weight:800;color:var(--gold)}
+.min{margin:26px 0 10px;font-size:22px;font-weight:800;color:var(--teal)}
+</style></head><body><header class="top"><a class="logo" href="index.html"><div class="mark">م</div><div>منهاج<small>منصة التحاضير للصفوف <bdi dir="ltr">5-12</bdi></small></div></a><div class="pills"><a class="g" href="grade.html?g=5&s=s1">5</a><a class="g" href="grade.html?g=6&s=s1">6</a><a class="g" href="grade.html?g=7&s=s1">7</a><a class="g" href="grade.html?g=8&s=s1">8</a><a class="g" href="grade.html?g=9&s=s1">9</a><a class="g" href="grade.html?g=10&s=s1">10</a><a class="g" href="grade.html?g=11&s=s1">11</a><a class="g" href="grade.html?g=12&s=s1">12</a><a class="g" href="search.html" title="بحث في المنصة">⌕</a></div></header><div class="wrap" id="root"></div><footer style="padding:26px 20px;color:var(--mut);font-size:14px;text-align:center">منصة التحاضير للصفوف <bdi dir="ltr">5-12</bdi> · Fast English | Mr. Mahmoud Fouad</footer><script src="mn.js"></script><script>
+const MN=window.MN;const P=new URLSearchParams(location.search);
+const id=P.get("u")||"5-1-1";
+let G=null,S=null,U=null;
+for(const x of MN.grades)for(const s of x.sem)for(const u of s.units)if(u.id===id){G=x;S=s;U=u;}
+if(!U){document.getElementById("root").innerHTML='<div class="sec"><div class="sempty">الوحدة مش موجودة.</div></div>';}
+else{
+document.title="منهاج | "+G.name+" · "+U.label;
+const esc=t=>String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+let h='<div class="crumb"><a href="index.html">الرئيسية</a> / <a href="grade.html?g='+G.g+'&s='+S.key+'">'+G.name+'</a> / '+esc(S.label)+'</div>';
+h+='<div class="hero" style="text-align:right;padding:22px 28px"><h1 style="font-size:28px">'+esc(U.label)+(U.title?' · '+esc(U.title):'')+'</h1><p>'+esc(G.name)+' · '+esc(S.label)+'</p><div class="stats"><span class="chip">دروس <b>'+U.n+'</b></span><span class="chip">تحاضير <b>'+U.np+'</b></span></div></div>';
+const row=(it)=>{ if(it.audio) return '<div class="row"><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(it.t)+'</span><audio controls preload="none" src="'+esc(it.u)+'"></audio></div>';
+  return '<div class="row"><a href="'+esc(it.u)+'" target="_blank" rel="noopener">'+esc(it.t)+'</a>'+(it.m?'<span class="m">'+esc(it.m)+'</span>':'')+'</div>'; };
+for(const sec of U.sections){
+  const n=(sec.groups?sec.groups.reduce((a,g)=>a+g.items.length,0):(sec.items||[]).length);
+  h+='<div class="sec"><h2>'+esc(sec.t)+(n?'<span class="cnt">'+n+'</span>':'')+'</h2>';
+  if(!n) h+='<div class="sempty"><b>قيد الإعداد</b> — مفيش محتوى هنا لسه.</div>';
+  else if(sec.groups){ h+='<div class="bd">'; for(const g of sec.groups){h+='<div class="grp">'+esc(g.t)+'</div>';for(const it of g.items)h+=row(it);} h+='</div>'; }
+  else { h+='<div class="bd">'+sec.items.map(row).join("")+'</div>'; }
+  if(sec.note) h+='<div class="note">'+esc(sec.note)+'</div>';
+  h+='</div>';
 }
-</style></head><body>
-<header class="top"><a class="logo" href="index.html"><div class="mark">م</div><div>منهاج<small>منصة التحاضير للصفوف <bdi dir="ltr">5-12</bdi></small></div></a><div class="pills"><a class="g" href="grade.html?g=5">5</a><a class="g" href="grade.html?g=6">6</a><a class="g" href="grade.html?g=7">7</a><a class="g" href="grade.html?g=8">8</a><a class="g" href="grade.html?g=9">9</a><a class="g" href="grade.html?g=10">10</a><a class="g" href="grade.html?g=11">11</a><a class="g" href="grade.html?g=12">12</a><a class="g" href="search.html" title="بحث في المنصة">⌕</a></div></header>
-
-<div class="wrap"><main id="main"></main></div><footer>منصة التحاضير للصفوف <bdi dir="ltr">5-12</bdi><b>Fast English | Mr. Mahmoud Fouad</b></footer>
-<div class="toast" id="toast"></div></body></html>
-<script src="data.js"></script><script>
-const D=window.MINHAJ, P=new URLSearchParams(location.search);
-const gid=parseInt(P.get('g')||'5',10);
-const G=D.grades.find(x=>x.g===gid)||D.grades[0];
-const num=(v,d)=>{const t=String(v==null?'':v).trim();if(!t)return d;const m=t.match(/^s?(\d+)$/i);if(!m)return d;const n=parseInt(m[1],10);if(isNaN(n))return d;return /^s/i.test(t)?n-1:n;};
-const si=Math.max(0,num(P.get('s'),0)), ui=Math.max(0,num(P.get('u'),0));
-const S=G.semesters[si]||G.semesters[0], U=S.units[ui]||S.units[0];
-document.title='منهاج | خطة '+U.label;
-const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-const did=u=>{const m=String(u||'').match(/\/d\/([A-Za-z0-9_-]{10,})/)||String(u||'').match(/[?&]id=([A-Za-z0-9_-]{10,})/);return m?m[1]:''};
-const stream=u=>{const i=did(u);return i?('https://drive.usercontent.google.com/download?id='+i+'&export=download'):String(u||'')};
-const thumb=u=>{const i=did(u);return i?('https://drive.google.com/thumbnail?id='+i+'&sz=w720'):''};
-const toasty=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)};
-function copyLesson(i){const l=U.lessons[i];const u=location.origin+'/minhaj/grade.html?g='+gid+'&s='+si+'&u='+ui+'#l'+i;
-  (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toasty('اتنسخ لينك الدرس')).catch(()=>prompt('لينك الدرس:',u));}
-function showPpt(i){const box=document.getElementById('p'+i);if(box.dataset.open==='1'){box.innerHTML='';box.dataset.open='0';return;}
-  const id=did(U.lessons[i].ppt&&U.lessons[i].ppt.url);box.dataset.open='1';
-  box.innerHTML='<iframe class="slides" style="width:100%;height:420px;border:0;border-radius:12px" src="https://docs.google.com/presentation/d/'+id+'/embed?start=false&loop=false" allowfullscreen loading="lazy"></iframe>';}
-let QK={};
-function build(){
-let h='<div class="card" style="padding:24px"><div class="plan-h"><div><h1 style="margin:0;font-size:30px">خطة '+esc(U.label)+'</h1><p style="margin:6px 0 0;color:var(--mut,#93a3bd)">'+esc(G.name)+' · '+esc(S.label)+(U.title?' · <bdi dir="ltr">'+esc(U.title)+'</bdi>':'')+'</p></div>'+
-  '<div class="act"><a class="btn sm" href="grade.html?g='+gid+'&s='+si+'&u='+ui+'">افتح الوحدة في المنصة</a><button class="btn sm" onclick="window.print()">اطبع الخطة</button></div></div>';
-if(U.video&&U.video.length){const v=U.video[0],d=v.drive||stream(v.url);
-  h+='<div class="vwrap"><video controls playsinline preload="none" poster="'+esc(v.poster?v.poster+'?v=2':thumb(d))+'" src="'+esc(v.url)+'" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\''+esc(d)+'\'}"></video></div>';}
-h+='<h3 style="margin:22px 0 10px">دروس الوحدة ('+U.lessons.length+')</h3>';
-h+=U.lessons.map((l,i)=>'<div class="lrow"><i>'+(l.n>=100?'G':l.n)+'</i><span>'+esc(l.name)+'</span><div class="act">'+
-   (l.ppt&&l.ppt.url?'<button class="btn sm" onclick="showPpt('+i+')">اعرض العرض</button>':'')+
-   (QK['g'+gid+'-s'+(si+1)+'-u'+(ui+1)+'-l'+(i+1)]?'<a class="btn sm" href="practice.html?k=g'+gid+'-s'+(si+1)+'-u'+(ui+1)+'-l'+(i+1)+'&m=exam">اختبار إلكتروني</a><a class="btn sm" href="practice.html?k=g'+gid+'-s'+(si+1)+'-u'+(ui+1)+'-l'+(i+1)+'&m=cards">فلاش كاردز</a>':'')+
-   '<a class="btn sm" href="lesson.html?g='+gid+'&s='+si+'&u='+ui+'&l='+l.n+'">مصادر الدرس</a>'+
-   '<button class="btn sm" onclick="copyLesson('+i+')">انسخ لينك الدرس</button></div></div><div id="p'+i+'"></div>').join('');
-if(U.game) h+='<div class="lrow" style="margin-top:12px"><i>G</i><span>لعبة كلمات الوحدة</span><div class="act"><a class="btn sm" href="games.html?k='+encodeURIComponent(U.game)+'">العب</a></div></div>';
-if(U.audio&&U.audio.length){h+='<h3 style="margin:22px 0 10px">الملفات الصوتية ('+U.audio.length+')</h3>'+
-  U.audio.map(a=>'<div class="aud"><span>'+esc((a.name||'').replace(/\.mp3$/i,''))+'</span><audio controls preload="none" src="'+esc(stream(a.url))+'"></audio></div>').join('');}
-h+='</div>';
-document.getElementById('main').innerHTML=h;
-}
-build();
-fetch('practice.json').then(r=>r.json()).then(j=>{QK=j;build();}).catch(()=>{});
-const _pl=document.getElementById('pills');if(_pl)_pl.innerHTML=D.grades.map(x=>'<a class="g'+(x.g===G.g?' on':'')+'" href="grade.html?g='+x.g+'">'+x.g+'</a>').join('')+'<a class="g" href="search.html" title="بحث">⌕</a>';
-</script>
+document.getElementById("root").innerHTML=h;}
+</script></body></html>
