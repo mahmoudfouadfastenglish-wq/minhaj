@@ -41,6 +41,7 @@ nav .wrap.scroll::-webkit-scrollbar-thumb{background:rgba(240,162,75,.7);border-
 nav .wrap.scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.12);border-radius:999px}
 nav a{white-space:nowrap;text-decoration:none;color:#EAF6F8;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
  border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+.nn{display:inline-block;direction:ltr;min-width:18px;text-align:center;margin-inline-end:6px;color:#F0A24B;font-weight:800}
 nav a:hover,nav a.on{background:rgba(240,162,75,.22);border-color:rgba(240,162,75,.55);color:#fff}
 main{padding:30px 0 10px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
@@ -148,15 +149,15 @@ function renderLesson(gid,uid,lid){
     '<div class="actions"><button class="primary" id="copyAll">نسخ الدرس كاملًا</button>'+
     '<button class="ghost" id="back">رجوع للدروس</button></div><div class="chips">'+chips+'</div>';
   nav.innerHTML=l.sections.map((s,i)=>{
-    const n=s.title.split('.')[0], rest=s.title.split('. ').slice(1).join('. ')||s.title;
-    return '<a href="#s'+(i+1)+'">'+n+'. '+rest+'</a>'}).join('');
+    const p=secParts(s.title);
+    return '<a href="#s'+(i+1)+'">'+(p.n?'<span class="nn">'+p.n+'</span>':'')+p.rest+'</a>'}).join('');
   app.innerHTML=l.sections.map((s,i)=>{
-    const n=s.title.split('.')[0], rest=s.title.split('. ').slice(1).join('. ')||s.title;
+    const p=secParts(s.title), n=p.n, rest=p.rest;
     var bodyHtml = s.subs && s.subs.length
       ? s.subs.map(function(sb,j){return '<div class="subblock"><div class="subhead"><h4>'+sb.title+
           '</h4><button class="copy sub" data-i="'+i+'" data-j="'+j+'">نسخ</button></div>'+sb.html+'</div>'}).join('')
       : s.html;
-    return '<section class="card" id="s'+(i+1)+'"><div class="card-head"><h3><span class="num">'+n+'</span>'+rest+'</h3>'+
+    return '<section class="card" id="s'+(i+1)+'"><div class="card-head"><h3>'+(n?'<span class="num">'+n+'</span>':'')+rest+'</h3>'+
       '<button class="copy" data-i="'+i+'">نسخ الكل</button></div><div class="card-body">'+bodyHtml+'</div></section>'}).join('');
   app.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
     var sec=l.sections[+b.dataset.i];
@@ -170,6 +171,8 @@ function renderLesson(gid,uid,lid){
   app.querySelectorAll('.card').forEach(c=>io.observe(c));
   window.scrollTo({top:0});
 }
+
+function secParts(t){var m=/^\s*(\d+)\s*[.)]\s*(.*)$/.exec(t||'');return m?{n:m[1],rest:m[2]}:{n:'',rest:(t||'')};}
 
 function route(){
   const p=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
