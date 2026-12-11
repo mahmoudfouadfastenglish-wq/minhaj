@@ -292,4 +292,12 @@ function showSlides(i){
 }
 window.go=go;window.copyLink=copyLink;window.copyUnit=copyUnit;window.downloadAll=downloadAll;window.showSlides=showSlides;
 render();
+</script><script>
+(function(){var P={5:41,6:22,7:32,8:28,9:8,10:75};
+var g=parseInt(new URLSearchParams(location.search).get('g')||'5',10);
+var w=document.querySelector('.wrap'); if(!w) return;
+var d=document.createElement('div'); d.className='card'; d.style.margin='0 0 18px';
+if(P[g]){d.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><div style="font-weight:800;font-size:18px">تحاضير المعلم</div><div style="color:#9fb0c9;font-size:14px;margin-top:4px">'+P[g]+' درس جاهز على منهاج — كل قسم بزر نسخ للصق في نور</div></div><a href="prep/app.html#/g'+g+'" style="background:#ffcf5c;color:#0b1b33;font-weight:800;border-radius:12px;padding:12px 20px;text-decoration:none">افتح التحاضير</a></div>';}
+else{d.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><div style="font-weight:800;font-size:18px">تحاضير المعلم</div><div style="color:#9fb0c9;font-size:14px;margin-top:4px">الصف ده لسه قيد الإعداد</div></div><span style="color:#9fb0c9;font-weight:700">قيد الإعداد</span></div>';}
+w.insertBefore(d,w.firstChild);})();
 </script></body></html>
