@@ -1,0 +1,105 @@
+{
+ "gen": "2026-12-11",
+ "grades": {
+  "g5": {
+   "units": 6,
+   "lessons": 47,
+   "sem": {
+    "s1": {
+     "units": 6,
+     "lessons": 47
+    },
+    "s2": {
+     "units": 0,
+     "lessons": 0
+    }
+   }
+  },
+  "g6": {
+   "units": 5,
+   "lessons": 41,
+   "sem": {
+    "s1": {
+     "units": 5,
+     "lessons": 41
+    }
+   }
+  },
+  "g7": {
+   "units": 5,
+   "lessons": 53,
+   "sem": {
+    "s1": {
+     "units": 5,
+     "lessons": 53
+    }
+   }
+  },
+  "g8": {
+   "units": 5,
+   "lessons": 45,
+   "sem": {
+    "s1": {
+     "units": 5,
+     "lessons": 45
+    }
+   }
+  },
+  "g9": {
+   "units": 4,
+   "lessons": 25,
+   "sem": {
+    "s1": {
+     "units": 4,
+     "lessons": 25
+    }
+   }
+  },
+  "g10": {
+   "units": 5,
+   "lessons": 75,
+   "sem": {
+    "s1": {
+     "units": 4,
+     "lessons": 60
+    },
+    "s2": {
+     "units": 1,
+     "lessons": 15
+    }
+   }
+  },
+  "g11": {
+   "units": 18,
+   "lessons": 38,
+   "sem": {
+    "s1": {
+     "units": 18,
+     "lessons": 38
+    },
+    "s2": {
+     "units": 0,
+     "lessons": 0
+    }
+   }
+  },
+  "g12": {
+   "units": 25,
+   "lessons": 44,
+   "sem": {
+    "s1": {
+     "units": 25,
+     "lessons": 44
+    },
+    "s2": {
+     "units": 0,
+     "lessons": 0
+    }
+   }
+  }
+ },
+ "totals": {
+  "units": 73,
+  "lessons": 368
+ }
+}
