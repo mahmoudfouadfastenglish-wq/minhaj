@@ -48,6 +48,11 @@ main{padding:30px 0 10px}
 .tile{display:block;text-decoration:none;background:#fff;color:var(--ink);border-radius:16px;padding:16px 18px;
  box-shadow:0 22px 45px rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.7);transition:transform .18s,box-shadow .18s}
 .tile:hover{transform:translateY(-3px);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.tile.off{opacity:.62;cursor:not-allowed;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.tile .stat{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0;font-size:12.5px;font-weight:800}
+.tile .stat .ok{background:#0E7C6B;color:#fff;border-radius:999px;padding:3px 9px}
+.tile .stat .wait{background:#F3E2C7;color:#7A4A0B;border-radius:999px;padding:3px 9px}
+.tile .sub2{color:#5B6B70;font-size:12px;margin:6px 0 0}
 .tile .n{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:50%;
  background:linear-gradient(135deg,#F0A24B,#D97706);color:#2A1602;font-weight:900;font-size:14px;margin-inline-end:8px}
 .tile h3{margin:0 0 4px;font-size:16px;color:var(--teal)}
@@ -99,6 +104,9 @@ const app = document.getElementById('app');
 const hdr = document.getElementById('hdr');
 const nav = document.getElementById('nav');
 
+const PLANNED={g5:{name:'الصف الخامس',sub:'Grade 5 · Semester 1',total:54,units:[['welcome','الوحدة الترحيبية','Welcome Unit',3,0],['u1','الوحدة الأولى: Talent Show','Unit 1 · Talent Show',12,1],['u2','الوحدة الثانية: Then and Now','Unit 2 · Then and Now',12,0],['u3','الوحدة الثالثة: Let\u2019s Explore!','Unit 3 · Let\u2019s Explore!',12,0],['u4','الوحدة الرابعة: Off to the Shops','Unit 4 · Off to the Shops',12,0],['lc1','نادي التعلم 1','Learning Club 1',3,0]]},g6:{name:'الصف السادس',sub:'Grade 6 · Semester 1',total:47,units:[]},g7:{name:'الصف السابع',sub:'Grade 7 · Semester 1',total:47,units:[]},g8:{name:'الصف الثامن',sub:'Grade 8 · Semester 1',total:47,units:[]},g9:{name:'الصف التاسع',sub:'Grade 9 · Semester 1',total:null,units:[]},g10:{name:'الصف العاشر',sub:'Grade 10 · Semester 1',total:60,units:[]},g11:{name:'الصف الحادي عشر',sub:'Grade 11 · Semester 1',total:36,units:[]},g12:{name:'الصف الثاني عشر',sub:'Grade 12 · Semester 1',total:null,units:[]}};
+const GID=['g5','g6','g7','g8','g9','g10','g11','g12'];
+
 function el(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstElementChild}
 function findGrade(id){return DATA.grades.find(g=>g.id===id)}
 function findUnit(g,id){return g&&g.units.find(u=>u.id===id)}
@@ -118,16 +126,30 @@ function renderGrades(){
     '<p class="sub">اختر الصف، ثم الوحدة، ثم الدرس</p>'+
     '<p class="tag">كل درس في صفحة، وكل قسم بزر نسخ جاهز للصق في نور</p>';
   nav.innerHTML='';
-  app.innerHTML='<div class="grid">'+DATA.grades.map(g=>
-    '<a class="tile" href="#/'+g.id+'"><h3>'+g.name+'</h3><p>'+g.sub+' · '+g.units.length+' وحدة</p></a>').join('')+'</div>';
+  app.innerHTML='<div class="grid">'+GID.map(function(id){
+    var p=PLANNED[id]; if(!p) return '';
+    var g=findGrade(id);
+    var built=0; if(g){ g.units.forEach(function(u){ built=built+u.lessons.length; }); }
+    if(id==='g5') built=12;
+    var rest=p.total===null?null:Math.max(0,p.total-built);
+    var stats=p.total===null?'<p class="stat"><span class="wait">المصدر غير متاح</span></p>':'<p class="stat"><span class="ok">مبني '+built+'</span><span class="wait">الباقي '+rest+'</span></p>';
+    var sub=p.total===null?'بانتظار مصدر المنهج':(p.total+' بندًا مطلوبًا');
+    var inner='<h3>'+p.name+'</h3><p>'+p.sub+'</p>'+stats+'<p class="sub2">'+sub+'</p>';
+    return built?('<a class="tile" href="#/'+id+'">'+inner+'</a>'):('<div class="tile off">'+inner+'</div>');
+  }).join('')+'</div>';
 }
 
 function renderUnits(gid){
   const g=findGrade(gid); if(!g) return renderGrades();
   hdr.innerHTML='<span class="badge">'+g.sub+'</span><h1>'+g.name+'</h1><p class="sub">الوحدات</p>';
   nav.innerHTML='<a href="#/">كل الصفوف</a>';
-  app.innerHTML='<div class="grid">'+g.units.map(u=>
-    '<a class="tile" href="#/'+g.id+'/'+u.id+'"><h3>'+u.name+'</h3><p>'+u.sub+' · '+u.lessons.length+' درس</p></a>').join('')+'</div>';
+  var pl=PLANNED[gid];
+  app.innerHTML='<div class="grid">'+(pl&&pl.units.length?pl.units.map(function(pu){
+    var u=g.units.filter(function(x){return x.id===pu[0];})[0];
+    var built=(u?u.lessons.length:0)+(pu[4]||0);
+    var inner='<h3>'+(u?u.name:pu[1])+'</h3><p>'+(u?u.sub:pu[2])+'</p><p class="stat"><span class="ok">مبني '+built+'</span><span class="wait">الباقي '+Math.max(0,pu[3]-built)+'</span></p>';
+    return built?('<a class="tile" href="#/'+gid+'/'+pu[0]+'">'+inner+'</a>'):('<div class="tile off">'+inner+'</div>');
+  }).join(''):g.units.map(function(u){return '<a class="tile" href="#/'+gid+'/'+u.id+'"><h3>'+u.name+'</h3><p>'+u.sub+'</p></a>';}).join(''))+'</div>';
 }
 
 function renderLessons(gid,uid){
