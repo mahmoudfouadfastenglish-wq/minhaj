@@ -197,10 +197,11 @@ const MN=window.MN;
 let tu=0,tp=0,tp2=0,tg=0,tm=0;
 const bySem={};
 for(const G of MN.grades){G.sem.forEach((S,i)=>{bySem[i]=bySem[i]||{label:S.label,grades:[]};bySem[i].grades.push({g:G.g,name:G.name,sem:S});});}
+const psum=p=>p?p.items.reduce((a,it)=>a+(parseInt(it.m)||0),0):0;
 for(const G of MN.grades)for(const S of G.sem){for(const U of S.units){tu++;
-  const p=U.sections.find(x=>x.id==="prep");if(p&&p.items.length)tp+=U.n;
-  const q=U.sections.find(x=>x.id==="ppt");if(q&&(q.groups||[]).length)tp2++;
-  const gm=U.sections.find(x=>x.id==="games");if(gm&&gm.items&&gm.items.length)tg++;}}
+  const p=U.sections.find(x=>x.id==="prep");if(p&&p.items.length)tp+=psum(p);
+  const q=U.sections.find(x=>x.id==="ppt");if(q&&q.items&&q.items.length)tp2++;
+  const gm=U.sections.find(x=>x.id==="scorm");if(gm&&gm.items&&gm.items.length)tg++;}}
 for(const k in MN.ministry)tm+=MN.ministry[k].length;
 document.getElementById("c-units").textContent=tu;
 document.getElementById("c-prep").textContent=tp;
@@ -211,9 +212,9 @@ let h="";
 for(const k of Object.keys(bySem).sort()){const F=bySem[k];
   h+='<div class="fold">'+F.label+'</div><div class="grid">';
   for(const X of F.grades){const S=X.sem;let units=S.units.length,prep=0,pp=0,gg=0;
-    for(const U of S.units){const p=U.sections.find(x=>x.id==="prep");if(p&&p.items.length)prep+=U.n;
-      const q=U.sections.find(x=>x.id==="ppt");if(q&&(q.groups||[]).length)pp++;
-      const gm=U.sections.find(x=>x.id==="games");if(gm&&gm.items&&gm.items.length)gg++;}
+    for(const U of S.units){const p=U.sections.find(x=>x.id==="prep");if(p&&p.items.length)prep+=psum(p);
+      const q=U.sections.find(x=>x.id==="ppt");if(q&&q.items&&q.items.length)pp++;
+      const gm=U.sections.find(x=>x.id==="scorm");if(gm&&gm.items&&gm.items.length)gg++;}
     h+='<a class="card gc" href="grade.html?g='+X.g+'&s='+S.key+'"><span class="n">'+X.g+'</span><div class="t">'+X.name+'</div>'+
        '<div class="stats"><span class="chip">وحدات <b>'+units+'</b></span><span class="chip">تحاضير <b>'+prep+'</b></span><span class="chip">عروض <b>'+pp+'</b></span><span class="chip">ألعاب <b>'+gg+'</b></span></div>'+
        '<div class="go">افتح ←</div></a>';
