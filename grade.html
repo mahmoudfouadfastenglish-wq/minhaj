@@ -2,7 +2,7 @@
 :root{
   --bg:#05091a; --surface:rgba(255,255,255,.045); --surface2:rgba(255,255,255,.075);
   --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.16);
-  --gold:#ffcf5c; --gold2:#ffa63d; --teal:#5ee7d4; --blue:#8ab4ff; --rose:#ff9db1; --vio:#c6afff;
+  --gold:#9df3e6; --gold2:#7fb2ff; --teal:#5ee7d4; --blue:#8ab4ff; --rose:#ff9db1; --vio:#c6afff;
   --ink:#f4f7ff; --mut:#b9c6e8; --r:24px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -12,8 +12,8 @@ body{
   font-family:"Noto Sans Arabic",Tahoma,system-ui,-apple-system,sans-serif;
   font-size:19px; line-height:1.75; -webkit-font-smoothing:antialiased;
   background-image:
-    radial-gradient(880px 520px at 88% -6%, rgba(47,92,255,.16), transparent 68%),
-    radial-gradient(760px 500px at -6% 4%, rgba(255,207,92,.10), transparent 68%),
+    radial-gradient(880px 520px at 88% -6%, rgba(94,231,212,.16), transparent 68%),
+    radial-gradient(760px 500px at -6% 4%, rgba(157,243,230,.10), transparent 68%),
     radial-gradient(900px 700px at 50% 112%, rgba(94,231,212,.09), transparent 70%),
     linear-gradient(180deg,#070d22 0%,#05091a 55%,#04070f 100%);
   background-attachment:fixed;
@@ -32,7 +32,7 @@ header.top{
 .mark{
   width:48px;height:48px;border-radius:16px;display:grid;place-items:center;flex:none;
   background:linear-gradient(140deg,var(--gold),var(--gold2));color:#241700;font-weight:900;font-size:25px;
-  box-shadow:0 8px 22px rgba(255,166,61,.28), inset 0 1px 0 rgba(255,255,255,.5)
+  box-shadow:0 8px 22px rgba(127,178,255,.28), inset 0 1px 0 rgba(255,255,255,.5)
 }
 .logo small{display:block;font-size:14px;color:var(--mut);font-weight:400;line-height:1.4;margin-top:2px}
 .pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -43,7 +43,7 @@ header.top{
 .g:hover{border-color:var(--line2);color:var(--ink)}
 .g.on{
   background:linear-gradient(140deg,var(--gold),var(--gold2));color:#241700;border-color:transparent;
-  box-shadow:0 8px 20px rgba(255,166,61,.30)
+  box-shadow:0 8px 20px rgba(127,178,255,.30)
 }
 
 /* shell */
@@ -55,7 +55,7 @@ header.top{
 }
 .hero{
   border-radius:26px;padding:30px 26px;margin-bottom:20px;text-align:center;
-  background:linear-gradient(135deg,rgba(47,92,255,.30),rgba(16,32,86,.65) 55%,rgba(9,18,48,.85));
+  background:linear-gradient(135deg,rgba(94,231,212,.30),rgba(16,32,86,.65) 55%,rgba(9,18,48,.85));
   border:1px solid var(--line2);box-shadow:0 22px 50px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.10)
 }
 .hero h1{margin:0;font-size:44px;font-weight:900;color:var(--gold);letter-spacing:.5px}
@@ -70,7 +70,7 @@ header.top{
 /* home grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .gc{display:block;min-height:186px;transition:.18s;position:relative;overflow:hidden}
-.gc:hover{border-color:rgba(255,207,92,.45);transform:translateY(-2px)}
+.gc:hover{border-color:rgba(157,243,230,.45);transform:translateY(-2px)}
 .gc .n{float:left;font-size:44px;font-weight:900;color:var(--gold);line-height:1;opacity:.95}
 .gc .t{font-size:24px;font-weight:800;margin-top:4px}
 .gc .stats{justify-content:flex-start;margin-top:12px}
@@ -96,8 +96,8 @@ header.top{
 }
 .u:hover{background:rgba(255,255,255,.05);color:var(--ink)}
 .u.on{
-  background:linear-gradient(90deg,rgba(255,207,92,.16),rgba(255,207,92,.05));
-  border-color:rgba(255,207,92,.45);color:#fff;font-weight:800;
+  background:linear-gradient(90deg,rgba(157,243,230,.16),rgba(157,243,230,.05));
+  border-color:rgba(157,243,230,.45);color:#fff;font-weight:800;
   box-shadow:inset -4px 0 0 var(--gold)
 }
 .u span{display:block;line-height:1.45}
@@ -117,10 +117,10 @@ header.top{
 .btn{
   display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:14px;
   background:linear-gradient(140deg,var(--gold),var(--gold2));color:#241700;font-weight:800;font-size:17px;
-  box-shadow:0 10px 22px rgba(255,166,61,.22);transition:.16s
+  box-shadow:0 10px 22px rgba(127,178,255,.22);transition:.16s
 }
 .btn:hover{filter:brightness(1.06)}
-.btn.o{background:transparent;color:var(--gold);border:2px solid rgba(255,207,92,.6);box-shadow:none}
+.btn.o{background:transparent;color:var(--gold);border:2px solid rgba(157,243,230,.6);box-shadow:none}
 
 .pk{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:17px}
 .pk:last-child{border-bottom:0}
@@ -133,7 +133,7 @@ header.top{
   background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:12px;padding:9px 16px;
   color:var(--gold);font-weight:800;min-height:46px;display:inline-flex;align-items:center
 }
-.pk a.b:hover{border-color:rgba(255,207,92,.5)}
+.pk a.b:hover{border-color:rgba(157,243,230,.5)}
 details{margin-top:14px}
 summary{cursor:pointer;min-height:50px;font-weight:700;color:var(--gold);display:flex;align-items:center;font-size:17px}
 .tr{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 4px}
