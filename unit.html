@@ -205,8 +205,16 @@ const row=(it)=>{ if(it.audio) return '<div class="row"><span style="flex:1;over
 for(const sec of U.sections){
   const n=(sec.groups?sec.groups.reduce((a,g)=>a+g.items.length,0):(sec.items||[]).length);
   h+='<div class="sec"><h2>'+esc(sec.t)+(n?'<span class="cnt">'+n+'</span>':'')+'</h2>';
-  if(!n) h+='<div class="sempty"><b>قيد الإعداد</b> — مفيش محتوى هنا لسه.</div>';
-  else if(sec.groups){ h+='<div class="bd">'; for(const g of sec.groups){h+='<div class="grp">'+esc(g.t)+'</div>';for(const it of g.items)h+=row(it);} h+='</div>'; }
+  if(sec.groups){
+    h+='<div class="bd">';
+    for(const g of sec.groups){
+      h+='<div class="grp">'+esc(g.t)+'</div>';
+      if(g.items.length) h+=g.items.map(row).join("");
+      else h+='<div class="sempty" style="padding:8px 20px 12px"><b>قيد الإعداد</b></div>';
+    }
+    h+='</div>';
+  }
+  else if(!n) h+='<div class="sempty"><b>قيد الإعداد</b> — مفيش محتوى هنا لسه.</div>';
   else { h+='<div class="bd">'+sec.items.map(row).join("")+'</div>'; }
   if(sec.note) h+='<div class="note">'+esc(sec.note)+'</div>';
   h+='</div>';
