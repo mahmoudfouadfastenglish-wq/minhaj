@@ -213,7 +213,7 @@ for(const U of S.units){
      '<span class="bg'+(q&&(q.groups||[]).length?' on':'')+'">باوربوينت</span>'+
      '<span class="bg'+(gm&&gm.items&&gm.items.length?' on':'')+'">ألعاب</span></div></div><div style="font-size:26px;color:var(--mut)">←</div></a>';
 }
-const MIN=MN.ministry[g]||[];
+const MIN=[];
 h+='<div class="min">مصادر الوزارة (إنجليزي)</div>';
 if(MIN.length){
   const secs={};for(const m of MIN){(secs[m.sec]=secs[m.sec]||[]).push(m);}
