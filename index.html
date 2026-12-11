@@ -263,7 +263,7 @@ for(const G of MN.grades){G.sem.forEach((S,i)=>{bySem[i]=bySem[i]||{label:S.labe
 const psum=p=>p?p.items.reduce((a,it)=>a+(parseInt(it.m)||0),0):0;
 for(const G of MN.grades)for(const S of G.sem){for(const U of S.units){tu++;
   const p=U.sections.find(x=>x.id==="prep");if(p&&p.items.length)tp+=psum(p);
-  const q=U.sections.find(x=>x.id==="ppt");if(q&&q.items&&q.items.length)tp2++;
+  const q=U.sections.find(x=>x.id==="ppt");if(q&&q.items&&q.items.length)tp2+=q.items.length;
   const gm=U.sections.find(x=>x.id==="scorm");if(gm&&gm.items&&gm.items.length)tg++;}}
 for(const k in MN.ministry)tm+=MN.ministry[k].length;
 document.getElementById("c-units").textContent=tu;
