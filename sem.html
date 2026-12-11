@@ -251,7 +251,10 @@ header.top .logo small{color:#9df3e6}
 /* semester page */
 .semhero{min-height:auto!important;padding:clamp(26px,5vh,64px) 0 clamp(10px,2vh,22px)!important}
 .semhero .brand{font-size:clamp(44px,6.4vw,104px)!important}
-.semgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(16px,1.8vw,30px);width:100%}
+.semgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,26px);width:100%}
+@media(max-width:1100px){.semgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.semgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.semgrid{grid-template-columns:1fr}}
 .gcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:clamp(26px,4.4vh,52px) 18px;border-radius:clamp(22px,2vw,32px);border:1px solid rgba(157,243,230,.25);background:linear-gradient(160deg,rgba(94,231,212,.13),rgba(138,180,255,.09));transition:.18s}
 .gcard:hover{transform:translateY(-3px);border-color:rgba(157,243,230,.5)}
 .gcard .gn{font-size:clamp(40px,4.4vw,64px);font-weight:900;background:linear-gradient(180deg,#fff,#9df3e6 55%,#7fb2ff);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
