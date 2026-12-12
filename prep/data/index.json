@@ -84,22 +84,22 @@
    }
   },
   "g12": {
-   "units": 25,
-   "lessons": 44,
+   "units": 29,
+   "lessons": 64,
    "sem": {
     "s1": {
      "units": 25,
      "lessons": 44
     },
     "s2": {
-     "units": 0,
-     "lessons": 0
+     "units": 4,
+     "lessons": 20
     }
    }
   }
  },
  "totals": {
-  "units": 81,
-  "lessons": 436
+  "units": 85,
+  "lessons": 456
  }
 }
