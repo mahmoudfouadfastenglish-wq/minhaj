@@ -82,7 +82,8 @@ jobs:
 
 
           # Apply complete grade releases in order, after passing all source checks.
-          for release in sorted(Path('.github').glob('minhaj-grade*-s2.json')):
+          releases = Path('.github').glob('minhaj-grade*-s2.json')
+          for release in sorted(releases, key=lambda f: int(re.fullmatch(r'minhaj-grade(\d+)-s2\.json', f.name)[1])):
               import hashlib, zlib
               bundle = json.loads(release.read_text())
               allowed = set(PAGES) | {'mn.js', 'prep/data/index.json'}
@@ -91,7 +92,7 @@ jobs:
                   actual = digest(Path(name).read_bytes())
                   assert actual in (h, bundle['files'][name]['sha256']), f'Update grade release source for {name} before deploying.'
               for name, entry in bundle['files'].items():
-                  hashed = re.fullmatch(r'prep/data/g[6-9]_s2_(?:u4|u5|u6|lc2)\.([0-9a-f]{12})\.js', name)
+                  hashed = re.fullmatch(r'prep/data/g(?:[6-9]_s2_(?:u4|u5|u6|lc2)|10_s2_u[678])\.([0-9a-f]{12})\.js', name)
                   assert name in allowed or hashed, f'Unexpected release path: {name}'
                   payload = zlib.decompress(base64.b64decode(''.join(entry['zlib']), validate=True))
                   assert digest(payload) == entry['sha256'], f'Grade release integrity check failed: {name}'
