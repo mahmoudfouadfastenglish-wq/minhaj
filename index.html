@@ -346,9 +346,11 @@ footer{padding:14px 16px!important}
 }
 @media(min-width:900px){
 body{min-height:100vh!important;display:flex!important;flex-direction:column!important}
-header.top{flex:none!important}
+header.top{flex:none!important;flex-wrap:nowrap!important;gap:14px!important;padding:clamp(8px,1.4vh,16px) clamp(16px,2.4vw,40px)!important}
+header.top .logo{flex-direction:row!important;align-items:center!important;gap:10px!important;white-space:nowrap!important}
+header.top .logo small{font-size:clamp(11px,1vw,14px)!important;white-space:nowrap!important;line-height:1.2!important;display:inline-block!important}
 .wrap{max-width:none!important;width:100%!important;margin:0!important;flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0!important;padding:0 clamp(20px,3vw,48px)!important}
-.hero2{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:clamp(2px,0.8vh,10px)!important;width:100%!important;max-width:min(1120px,92vw)!important;margin:0 auto!important;min-height:0!important;padding:clamp(6px,1.4vh,20px) 0 clamp(4px,1vh,14px)!important;text-align:center!important}
+.hero2{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-evenly!important;gap:clamp(4px,1.1vh,18px)!important;width:100%!important;max-width:min(1120px,92vw)!important;margin:0 auto!important;min-height:0!important;padding:clamp(6px,1.4vh,20px) 0 clamp(4px,1vh,14px)!important;text-align:center!important}
 .brandrow{flex:none!important;justify-content:center!important;gap:clamp(4px,0.7vw,12px)!important}
 .hero-lines{flex:none!important;margin:0!important;gap:0!important;align-items:center!important;justify-content:center!important;text-align:center!important}
 .brand{font-size:clamp(46px,min(6.4vw,8vh),124px)!important;filter:drop-shadow(0 0 34px rgba(232,196,106,.6)) drop-shadow(0 10px 44px rgba(201,154,46,.42))!important}
@@ -357,11 +359,11 @@ header.top{flex:none!important}
 .slogan-ar{font-size:clamp(14px,min(1.5vw,2vh),24px)!important;font-weight:900!important;margin:1px 0 0!important;background:linear-gradient(180deg,#fff6dd 0%,#e8c46a 45%,#c99a2e 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;filter:drop-shadow(0 0 18px rgba(232,196,106,.62)) drop-shadow(0 0 40px rgba(201,154,46,.42))!important}
 .slogan-en{font-size:clamp(10px,min(1vw,1.3vh),15px)!important;margin:1px 0 0!important}
 .school{font-size:clamp(12px,min(1.2vw,1.6vh),19px)!important;margin:1px 0 0!important}
-.folders{flex:1 1 auto!important;display:grid!important;grid-template-columns:1fr!important;grid-template-rows:1fr 1fr!important;align-items:stretch!important;gap:clamp(8px,1.2vh,18px)!important;width:100%!important;margin:clamp(6px,1.1vh,14px) 0 0!important;min-height:0!important}
-.fcard{height:100%!important;min-height:0!important;justify-content:center!important;padding:clamp(6px,1.2vh,22px) clamp(14px,2vw,32px)!important;gap:clamp(4px,0.8vh,12px)!important}
+.folders{flex:0 0 auto!important;display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto auto!important;align-items:stretch!important;gap:clamp(10px,1.5vh,24px)!important;width:100%!important;margin:clamp(6px,1.1vh,14px) 0 0!important;min-height:0!important}
+.fcard{height:auto!important;min-height:clamp(88px,10.5vh,168px)!important;justify-content:center!important;padding:clamp(14px,2.2vh,32px) clamp(16px,2vw,34px)!important;gap:clamp(6px,1vh,14px)!important}
 .fcard .fn{font-size:clamp(20px,min(2.4vw,3vh),40px)!important}
 .fcard .fs{font-size:clamp(11px,min(1.1vw,1.5vh),16px)!important}
-.fcard .fi svg{width:clamp(20px,min(2vw,2.6vh),34px)!important;height:auto!important}
+.fcard .fi svg{width:clamp(28px,min(2.6vw,3.6vh),46px)!important;height:auto!important;min-width:28px!important}
 .logos{flex:none!important;justify-content:center!important;flex-wrap:wrap!important;gap:clamp(12px,1.6vw,28px)!important;margin:clamp(6px,1.1vh,16px) 0 0!important}
 .lg{width:clamp(44px,min(4vw,5.4vh),64px)!important;height:clamp(44px,min(4vw,5.4vh),64px)!important;border-radius:clamp(14px,1.4vw,20px)!important}
 .lg svg{width:clamp(20px,min(1.9vw,2.6vh),30px)!important;height:auto!important}
