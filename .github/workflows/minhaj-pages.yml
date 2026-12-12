@@ -81,6 +81,23 @@ jobs:
               print('Prepared access screen on',len(seen),'HTML pages.')
 
 
+          # A grade release is installed as one deploy, after passing all source checks.
+          release = Path('.github/minhaj-grade6-s2.json')
+          if release.is_file():
+              import hashlib, zlib
+              bundle = json.loads(release.read_text())
+              allowed = set(PAGES) | {'mn.js', 'prep/data/index.json'}
+              digest = lambda data: hashlib.sha256(data).hexdigest()
+              for name, h in bundle['baseline'].items():
+                  actual = digest(Path(name).read_bytes())
+                  assert actual in (h, bundle['files'][name]['sha256']), f'Update Grade 6 release source for {name} before deploying.'
+              for name, entry in bundle['files'].items():
+                  hashed = re.fullmatch(r'prep/data/g6_s2_(?:u4|u5|u6|lc2)\.([0-9a-f]{12})\.js', name)
+                  assert name in allowed or hashed, f'Unexpected release path: {name}'
+                  payload = zlib.decompress(base64.b64decode(''.join(entry['zlib']), validate=True))
+                  assert digest(payload) == entry['sha256'], f'Grade 6 release integrity check failed: {name}'
+                  if hashed: assert digest(payload).startswith(hashed[1]), f'Wrong asset filename: {name}'
+                  Path(name).write_bytes(payload)
           build(Path('.'), Path('_site'), {'salt': '4a74f78961cf478623e10741fc53b068', 'iterations': 600000, 'verifier': 'e3e7e10b63438f4a9a0cbd64f4f0c839427060070dade73079352d1e41552cbb'})
           PY_GATE
           touch _site/.nojekyll
