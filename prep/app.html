@@ -121,16 +121,28 @@ footer{color:#9FC4CB;font-size:12.5px;text-align:center;padding:26px 16px 34px}
 <script src="data/g6_u2.js?h=459015efe7"></script>
 <script src="data/g6_u3.js?h=bed3588486"></script>
 <script src="data/g6_lc.js?h=6a0ace3738"></script>
+<script src="data/g6_s2_u4.bedfeb405ec9.js"></script>
+<script src="data/g6_s2_u5.48e6050b9511.js"></script>
+<script src="data/g6_s2_u6.ae98f83f17e3.js"></script>
+<script src="data/g6_s2_lc2.6da076b0fdde.js"></script>
 <script src="data/g7_welcome.js?h=5bbbb1a0c8"></script>
-<script src="data/g7_u1.js?h=ffaef9d37d"></script>
+<script src="data/g7_u1.js?h=774864234d"></script>
 <script src="data/g7_u2.js?h=0d8fabc89e"></script>
 <script src="data/g7_u3.js?h=d46a65dc4b"></script>
 <script src="data/g7_lc.js?h=fdd0b0f12f"></script>
+<script src="data/g7_s2_u4.d53e4237b9be.js"></script>
+<script src="data/g7_s2_u5.1a0f069dcf2c.js"></script>
+<script src="data/g7_s2_u6.40da429651e6.js"></script>
+<script src="data/g7_s2_lc2.41fe3e1d9968.js"></script>
 <script src="data/g8_welcome.js?h=55fc2864f7"></script>
 <script src="data/g8_u1.js?h=285971d4f0"></script>
 <script src="data/g8_u2.js?h=8408b85484"></script>
 <script src="data/g8_u3.js?h=6b291f8468"></script>
 <script src="data/g8_lc.js?h=b9ddf1b31b"></script>
+<script src="data/g8_s2_u4.1ab236cd32a8.js"></script>
+<script src="data/g8_s2_u5.fa115138ea97.js"></script>
+<script src="data/g8_s2_u6.d06c6178b1e4.js"></script>
+<script src="data/g8_s2_lc2.06d50a69aefd.js"></script>
 <script src="data/g9_starter.js?h=e9e41f63b4"></script>
 <script src="data/g9_u1.js?h=33d8a5ef98"></script>
 <script src="data/g9_u2.js?h=337ef33835"></script>
@@ -140,6 +152,9 @@ footer{color:#9FC4CB;font-size:12.5px;text-align:center;padding:26px 16px 34px}
 <script src="data/g10_u3.js?h=8f8dc7d6a0"></script>
 <script src="data/g10_u4.js?h=dd1e55c685"></script>
 <script src="data/g10_u5.js?h=e8fa51e8fa"></script>
+<script src="data/g10_s2_u6.e2fa50114a03.js"></script>
+<script src="data/g10_s2_u7.a410425db70d.js"></script>
+<script src="data/g10_s2_u8.2978408998dd.js"></script>
 <script src="data/g11_u1.js?h=7d2651231c"></script>
 <script src="data/g11_u2.js?h=0fc5cb68aa"></script>
 <script src="data/g11_u3.js?h=03e81a35dc"></script>
@@ -216,6 +231,19 @@ function renderUnits(gid){
     '<a class="tile" href="#/'+g.id+'/'+u.id+'"><h3>'+u.name+'</h3><p>'+u.sub+' · '+u.lessons.length+' درس</p></a>').join('')+'</div>';
 }
 
+function optionalGroup(gid,u){
+  if(!u.optionalReaders||!u.optionalReaders.length)return '';
+  return '<h2>القراءات الاختيارية</h2><p>منفصلة عن الدروس المرقّمة ولا تدخل في عددها.</p><div class="grid">'+u.optionalReaders.map(r=>
+    '<a class="tile" href="#/'+gid+'/'+u.id+'/'+r.id+'"><h3>'+r.label+': '+r.name+'</h3><p>جزآن اختياريان</p></a>').join('')+'</div>';
+}
+function renderReader(gid,uid,rid){
+  const g=findGrade(gid),u=findUnit(g,uid),r=u&&u.optionalReaders&&u.optionalReaders.find(x=>x.id===rid);
+  if(!r)return renderLessons(gid,uid);
+  hdr.innerHTML='<span class="badge">القراءات الاختيارية · '+r.label+'</span><h1>'+r.name+'</h1><p class="sub">'+u.sub+' · أجزاء اختيارية منفصلة عن الدروس المرقّمة</p>';
+  nav.innerHTML='<a href="#/'+gid+'/'+uid+'">رجوع لدروس الوحدة</a>';
+  app.innerHTML='<div class="grid">'+r.lessons.map(l=>
+    '<a class="tile" href="#/'+gid+'/'+uid+'/'+rid+'/'+l.id+'"><h3><span class="n">'+l.num+'</span>Part '+l.num+'</h3><p>'+l.tagline+'</p></a>').join('')+'</div>';
+}
 function renderLessons(gid,uid){
   const g=findGrade(gid),u=findUnit(g,uid); if(!u) return renderUnits(gid);
   hdr.innerHTML='<span class="badge">'+g.sub+'</span><h1>'+u.name+'</h1><p class="sub">'+u.sub+'</p>'+
@@ -223,17 +251,21 @@ function renderLessons(gid,uid){
   nav.innerHTML='<a href="#/">كل الصفوف</a><a href="#/'+g.id+'">'+g.name+'</a>';
   app.innerHTML='<div class="grid">'+u.lessons.map(l=>
     '<a class="tile" href="#/'+g.id+'/'+u.id+'/'+l.id+'"><h3><span class="n">'+l.num+'</span>'+l.title.split(' - ').pop()+'</h3>'+
-    '<p>'+(l.tagline||'')+'</p></a>').join('')+'</div>';
+    '<p>'+(l.tagline||'')+'</p></a>').join('')+'</div>'+optionalGroup(gid,u);
 }
 
-function renderLesson(gid,uid,lid){
-  const g=findGrade(gid),u=findUnit(g,uid),l=findLesson(u,lid);
-  if(!l) return renderLessons(gid,uid);
+function renderLesson(gid,uid,lid,rid){
+  const g=findGrade(gid),u=findUnit(g,uid),r=rid&&u&&u.optionalReaders&&u.optionalReaders.find(x=>x.id===rid),l=findLesson(rid?r:u,lid);
+  if(!l) return rid?renderReader(gid,uid,rid):renderLessons(gid,uid);
   const chips=l.details.map(d=>'<span class="chip"><b>'+d[0]+':</b> '+d[1]+'</span>').join('');
-  hdr.innerHTML='<span class="badge">'+u.sub+' · Lesson '+l.num+'</span>'+
+  hdr.innerHTML='<span class="badge">'+(r?'القراءات الاختيارية · '+r.label+' · Part '+l.num:u.sub+' · Lesson '+l.num)+'</span>'+
     '<h1>'+l.title+'</h1><p class="sub">'+(l.tagline||'')+'</p>'+
     '<div class="actions"><button class="primary" id="copyAll">نسخ الدرس كاملًا</button>'+
-    '<button class="ghost" id="back">رجوع للدروس</button></div><div class="chips">'+chips+'</div>';
+    '<button class="ghost" id="back">رجوع للدروس</button></div><div class="chips">'+chips+'</div>'+
+    (l.files&&l.files.length?'<div style="margin:14px 0 2px"><h4 style="margin:0 0 8px">ملفات الحصة</h4><div style="display:flex;flex-wrap:wrap;gap:8px">'+
+      l.files.map(function(f){return '<a href="'+f.u+'" target="_blank" rel="noopener" style="padding:9px 14px;border-radius:10px;background:#F0A24B;color:#08222A;text-decoration:none;font-weight:800">'+f.t+'</a>'}).join('')+
+      ((l.filesPending||[]).map(function(f){return '<span style="padding:9px 14px;border-radius:10px;border:1px dashed rgba(255,255,255,.3);opacity:.55;font-weight:800">'+f.t+' — قريبًا</span>'}).join(''))+
+      '</div></div>':'');
   nav.innerHTML=l.sections.map((s,i)=>{
     const p=secParts(s.title);
     return '<a href="#s'+(i+1)+'">'+(p.n?'<span class="nn">'+p.n+'</span>':'')+p.rest+'</a>'}).join('');
@@ -252,7 +284,7 @@ function renderLesson(gid,uid,lid){
   }));
   document.getElementById('copyAll').addEventListener('click',e=>copyText(
     l.title+'\n\n'+l.sections.map(s=>s.text).join('\n\n'),e.currentTarget));
-  document.getElementById('back').addEventListener('click',()=>{location.hash='#/'+gid+'/'+uid});
+  document.getElementById('back').addEventListener('click',()=>{location.hash='#/'+gid+'/'+uid+(r?'/'+rid:'')});
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.06});
   app.querySelectorAll('.card').forEach(c=>io.observe(c));
   window.scrollTo({top:0});
@@ -265,6 +297,7 @@ function route(){
   if(p.length===0) return renderGrades();
   if(p.length===1) return renderUnits(p[0]);
   if(p.length===2) return renderLessons(p[0],p[1]);
+  if(/^reader-[ab]$/.test(p[2]))return p.length===3?renderReader(p[0],p[1],p[2]):renderLesson(p[0],p[1],p[3],p[2]);
   return renderLesson(p[0],p[1],p[2]);
 }
 window.addEventListener('hashchange',route);
