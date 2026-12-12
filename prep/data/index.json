@@ -2,16 +2,16 @@
  "gen": "2026-12-12",
  "grades": {
   "g5": {
-   "units": 9,
-   "lessons": 83,
+   "units": 10,
+   "lessons": 95,
    "sem": {
     "s1": {
      "units": 6,
      "lessons": 47
     },
     "s2": {
-     "units": 3,
-     "lessons": 36
+     "units": 4,
+     "lessons": 48
     }
    }
   },
@@ -99,7 +99,7 @@
   }
  },
  "totals": {
-  "units": 76,
-  "lessons": 404
+  "units": 77,
+  "lessons": 416
  }
 }
