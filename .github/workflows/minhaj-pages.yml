@@ -1,0 +1,91 @@
+name: Publish Minhaj with access screen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: minhaj-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Add access screen to all HTML pages
+        run: |
+          python3 - <<'PY_GATE'
+          from pathlib import Path
+          import base64, json, re, sys, shutil
+
+          TEMPLATE='''<!doctype html>
+          <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>منهاج | كود الدخول</title>
+          <style>
+          :root{color-scheme:dark;--bg:#070e22;--border:#345465;--text:#edf7ff;--muted:#b9c8dc;--accent:#9df3e6}*{box-sizing:border-box}body{margin:0;background:radial-gradient(at 92% 0%, #173e51, var(--bg) 66%);color:var(--text);font:1rem/1.65 system-ui,Tahoma,sans-serif;min-height:100vh;display:grid;place-items:center;padding:1.25rem}main{width:min(100%,29rem);padding:clamp(1.2rem,5vw,2rem);border:1px solid var(--border);border-radius:1.2rem;background:#101b31;box-shadow:0 16px 40px #03080e69}h1{color:var(--accent);line-height:1.2;margin:0 0 .35rem;font-size:2rem}.intro{color:var(--muted);margin:.2rem 0 1.35rem}label{display:block;font-weight:650;margin-bottom:.45rem}input,button{display:block;width:100%;padding:.75rem;border-radius:.6rem;font:inherit}input{border:1px solid #668093;background:#0b1528;color:var(--text)}button{border:0;margin-top:.8rem;background:var(--accent);color:#091725;font-weight:750;cursor:pointer}input:focus-visible,button:focus-visible{outline:2px solid #f4b966;outline-offset:3px}button:disabled{opacity:.7;cursor:wait}#status{min-height:1.5em;color:#ffb8b8;margin:.7rem 0 0}small{color:var(--muted)}
+          </style></head><body><main id="minhajGate"><h1>منهاج</h1><p class="intro">أدخل كود الدخول لفتح المنصة.</p><form id="unlock"><label for="code">كود الدخول</label><input id="code" type="password" required autocomplete="current-password" dir="auto" maxlength="512"><button type="submit">دخول</button><p id="status" role="status" aria-live="polite"></p><small>يتذكّر هذا المتصفح الدخول على هذا الجهاز.</small></form><noscript>يلزم تفعيل JavaScript لفتح المنصة.</noscript></main>
+          <script>
+          (()=>{
+          const cfg=@@VERIFIER@@;
+          const sessionKey='minhaj:screen:v1:'+cfg.salt;
+          const approved='allow-v1';
+          function openPage(){
+            const bytes=Uint8Array.from(atob('@@HTML@@'),c=>c.charCodeAt(0));
+            const original=new TextDecoder().decode(bytes);
+            const restore=()=>{document.open();document.write(original);document.close();};
+            if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',()=>setTimeout(restore,0),{once:true});
+            else setTimeout(restore,0);
+          }
+          let approvedLocal=false;
+          try{approvedLocal=localStorage.getItem(sessionKey)===approved;}catch{}
+          if(approvedLocal){openPage();return;}
+          const form=document.getElementById('unlock'), input=document.getElementById('code'), status=document.getElementById('status'), button=form.querySelector('button');
+          const hex=s=>Uint8Array.from(s.match(/../g),x=>parseInt(x,16));
+          form.addEventListener('submit',async e=>{
+            e.preventDefault();let text=input.value;input.value='';button.disabled=true;
+            status.textContent='جارٍ التحقق…';
+            try{
+              const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(text),'PBKDF2',false,['deriveBits']);text='';
+              const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:hex(cfg.salt),iterations:cfg.iterations},material,256);
+              let match=0;const want=hex(cfg.verifier);new Uint8Array(bits).forEach((n,i)=>match|=n^want[i]);
+              if(match===0){try{localStorage.setItem(sessionKey,approved);}catch{}openPage();return;}
+              status.textContent='الكود غير صحيح. حاول مرة أخرى.';
+            }catch{status.textContent='تعذّر التحقق في هذا المتصفح. افتح الموقع عبر HTTPS في متصفح حديث.';}
+            button.disabled=false;input.focus();
+          });
+          })();
+          </script></body></html>'''
+
+          PAGES={'index.html','grade.html','sem.html','unit.html','search.html','games.html','lesson.html','practice.html','prep/app.html','prep/g5-u1-l1.html','prep/prep/g5-u1-l1.html'}
+
+          def build(source,out,config):
+              assert set(config)=={'salt','iterations','verifier'} and config['iterations']>=600000
+              seen=set()
+              for p in source.rglob('*'):
+                  if not p.is_file(): continue
+                  rel=p.relative_to(source)
+                  if rel.parts[0].startswith('.') or rel.parts[0] in {'audio','videos','src','_site'} or rel.name=='_config.yml': continue
+                  dest=out/rel;dest.parent.mkdir(parents=True,exist_ok=True)
+                  if p.suffix.lower()=='.html':
+                      seen.add(rel.as_posix())
+                      content=base64.b64encode(p.read_bytes()).decode()
+                      dest.write_text(TEMPLATE.replace('@@VERIFIER@@',json.dumps(config,separators=(',',':'))).replace('@@HTML@@',content),encoding='utf-8')
+                  else: shutil.copyfile(p,dest)
+              assert not PAGES-seen,PAGES-seen
+              print('Prepared access screen on',len(seen),'HTML pages.')
+
+
+          build(Path('.'), Path('_site'), {'salt': '4a74f78961cf478623e10741fc53b068', 'iterations': 600000, 'verifier': 'e3e7e10b63438f4a9a0cbd64f4f0c839427060070dade73079352d1e41552cbb'})
+          PY_GATE
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment
