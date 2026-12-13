@@ -45,7 +45,11 @@ jobs:
           ls -l audio/g6-s1/02-1.22.mp3
           curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g6-s1/03-2.20.mp3 "https://ict.moe.gov.om/audio/sound/6/English/P1/TTO_6A_2.20.mp3"
           ls -l audio/g6-s1/03-2.20.mp3
-          file audio/g6-s1/02-1.22.mp3 audio/g6-s1/03-2.20.mp3 || true
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g6-s1/06-GR3.1.mp3 "https://ict.moe.gov.om/audio/sound/6/English/P1/TTO_6A_GR3.1.mp3"
+          ls -l audio/g6-s1/06-GR3.1.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g6-s1/06-GR3.2.mp3 "https://ict.moe.gov.om/audio/sound/6/English/P1/TTO_6A_GR3.2.mp3"
+          ls -l audio/g6-s1/06-GR3.2.mp3
+          file audio/g6-s1/02-1.22.mp3 audio/g6-s1/03-2.20.mp3 audio/g6-s1/06-GR3.1.mp3 audio/g6-s1/06-GR3.2.mp3 || true
       - name: commit
         run: |
           git config user.name "minhaj-bot"
