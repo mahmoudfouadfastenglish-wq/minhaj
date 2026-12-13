@@ -38,6 +38,12 @@ jobs:
           echo "downloaded=$n failed=$f"
           find audio -name '*.mp3' | wc -l
           du -sh audio
+      - name: direct download (grade 6 track 1.22 from the ministry library)
+        run: |
+          mkdir -p audio/g6-s1
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g6-s1/02-1.22.mp3 "https://ict.moe.gov.om/audio/sound/6/English/P1/TTO_6A_1.22.mp3"
+          ls -l audio/g6-s1/02-1.22.mp3
+          file audio/g6-s1/02-1.22.mp3 || true
       - name: commit
         run: |
           git config user.name "minhaj-bot"
