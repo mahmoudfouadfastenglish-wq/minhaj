@@ -195,7 +195,7 @@ footer{color:#9FC4CB;font-size:12.5px;text-align:center;padding:26px 16px 34px}
 <script src="data/g12_rev4.js?h=fb357b8d99"></script>
 <script>
 /* data loaded per unit */
-const DATA = (function(){var g={},order=[];(window.__U||[]).forEach(function(x){if(!g[x.grade]){g[x.grade]={id:x.grade,name:x.gradeName,sub:x.gradeSub,units:[]};order.push(x.grade);}g[x.grade].units.push(x.unit);});return {grades:order.map(function(k){return g[k];})};})();;
+const DATA = (function(){var g={},order=[];(window.__U||[]).forEach(function(x){if(!g[x.grade]){g[x.grade]={id:x.grade,name:x.gradeName,sub:x.gradeSub,units:[]};order.push(x.grade);}g[x.grade].units.push(Object.assign({},x.unit,{gsub:x.gradeSub}));});return {grades:order.map(function(k){return g[k];})};})();;
 const app = document.getElementById('app');
 const hdr = document.getElementById('hdr');
 const nav = document.getElementById('nav');
@@ -225,7 +225,7 @@ function renderGrades(){
 
 function renderUnits(gid){
   const g=findGrade(gid); if(!g) return renderGrades();
-  hdr.innerHTML='<span class="badge">'+g.sub+'</span><h1>'+g.name+'</h1><p class="sub">الوحدات</p>';
+  hdr.innerHTML='<span class="badge">'+g.name+'</span><h1>الوحدات</h1><p class="sub">اختر الوحدة لعرض دروسها</p>';
   nav.innerHTML='<a href="#/">كل الصفوف</a>';
   app.innerHTML='<div class="grid">'+g.units.map(u=>
     '<a class="tile" href="#/'+g.id+'/'+u.id+'"><h3>'+u.name+'</h3><p>'+u.sub+' · '+u.lessons.length+' درس</p></a>').join('')+'</div>';
@@ -246,7 +246,7 @@ function renderReader(gid,uid,rid){
 }
 function renderLessons(gid,uid){
   const g=findGrade(gid),u=findUnit(g,uid); if(!u) return renderUnits(gid);
-  hdr.innerHTML='<span class="badge">'+g.sub+'</span><h1>'+u.name+'</h1><p class="sub">'+u.sub+'</p>'+
+  hdr.innerHTML='<span class="badge">'+(u.gsub||g.sub)+'</span><h1>'+u.name+'</h1><p class="sub">'+u.sub+'</p>'+
     '<p class="tag">'+u.lessons.length+' درس · كل درس ٨ أقسام مع زر نسخ لكل قسم</p>';
   nav.innerHTML='<a href="#/">كل الصفوف</a><a href="#/'+g.id+'">'+g.name+'</a>';
   app.innerHTML='<div class="grid">'+u.lessons.map(l=>
