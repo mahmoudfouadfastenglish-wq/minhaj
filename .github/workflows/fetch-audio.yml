@@ -45,3 +45,5 @@ jobs:
           git rm -q --ignore-unmatch audio/g5-s1-u1-w-*.mp3
           git add audio
           if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "audio: 679 lesson mp3 files (local paths from data.js)" && git push; fi
+
+# trigger 2026-12-13: pull grade 6 track 1.22 (drive id added to data.js)
