@@ -49,6 +49,10 @@ jobs:
           ls -l audio/g6-s1/06-GR3.1.mp3
           curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g6-s1/06-GR3.2.mp3 "https://ict.moe.gov.om/audio/sound/6/English/P1/TTO_6A_GR3.2.mp3"
           ls -l audio/g6-s1/06-GR3.2.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g6-s1/05-LC1.3.mp3 "https://ict.moe.gov.om/audio/sound/6/English/P1/TTO_6A_LC1.3.mp3"
+          ls -l audio/g6-s1/05-LC1.3.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g6-s1/05-LC1.4.mp3 "https://ict.moe.gov.om/audio/sound/6/English/P1/TTO_6A_LC1.4.mp3"
+          ls -l audio/g6-s1/05-LC1.4.mp3
           file audio/g6-s1/02-1.22.mp3 audio/g6-s1/03-2.20.mp3 audio/g6-s1/06-GR3.1.mp3 audio/g6-s1/06-GR3.2.mp3 || true
       - name: commit
         run: |
@@ -59,3 +63,4 @@ jobs:
           if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "audio: 679 lesson mp3 files (local paths from data.js)" && git push; fi
 
 # trigger 2026-12-13: pull grade 6 track 1.22 (drive id added to data.js)
+# trigger 2026-12-13 b: pull grade 6 Learning Club tracks LC1.3 and LC1.4 from the ministry library
