@@ -54,6 +54,21 @@ jobs:
           curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g6-s1/05-LC1.4.mp3 "https://ict.moe.gov.om/audio/sound/6/English/P1/TTO_6A_LC1.4.mp3"
           ls -l audio/g6-s1/05-LC1.4.mp3
           file audio/g6-s1/02-1.22.mp3 audio/g6-s1/03-2.20.mp3 audio/g6-s1/06-GR3.1.mp3 audio/g6-s1/06-GR3.2.mp3 || true
+      - name: swap grade 5 tracks 4.10 and 4.11 (contents were swapped in the source)
+        run: |
+          a=audio/g5-s1/05-4.10.mp3
+          b=audio/g5-s1/05-4.11.mp3
+          sa=$(stat -c%s "$a"); sb=$(stat -c%s "$b")
+          echo "before: 4.10=$sa bytes, 4.11=$sb bytes"
+          if [ "$sa" -lt "$sb" ]; then
+            cp "$a" /tmp/sw.mp3
+            cp "$b" "$a"
+            cp /tmp/sw.mp3 "$b"
+            echo "swapped the two files"
+          else
+            echo "already in the correct order, nothing to do"
+          fi
+          ls -l "$a" "$b"
       - name: commit
         run: |
           git config user.name "minhaj-bot"
@@ -64,3 +79,4 @@ jobs:
 
 # trigger 2026-12-13: pull grade 6 track 1.22 (drive id added to data.js)
 # trigger 2026-12-13 b: pull grade 6 Learning Club tracks LC1.3 and LC1.4 from the ministry library
+# trigger 2026-12-14: swap grade 5 tracks 4.10 and 4.11 (contents were the wrong way round)
