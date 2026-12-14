@@ -189,3 +189,4 @@ jobs:
 # redeploy trigger 2026-12-14 c: retry pages deploy after a transient deploy-pages failure
 
 # trigger 2026-12-14 d: pull grade 6 semester 2 tracks (P2) from the ministry library
+# rerun 2026-12-14 e: retry the grade 6 S2 download commit after a non-fast-forward push
