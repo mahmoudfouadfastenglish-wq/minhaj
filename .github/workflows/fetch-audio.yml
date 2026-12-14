@@ -113,3 +113,5 @@ jobs:
 # trigger 2026-12-13 b: pull grade 6 Learning Club tracks LC1.3 and LC1.4 from the ministry library
 # trigger 2026-12-14: swap grade 5 tracks 4.10 and 4.11 (contents were the wrong way round)
 # trigger 2026-12-14 b: pull the 16 missing grade 5 English tracks (P1) from the ministry library
+
+# redeploy trigger 2026-12-14 c: retry pages deploy after a transient deploy-pages failure
