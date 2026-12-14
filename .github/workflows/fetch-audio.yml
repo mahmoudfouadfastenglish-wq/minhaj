@@ -53,6 +53,38 @@ jobs:
           ls -l audio/g6-s1/05-LC1.3.mp3
           curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g6-s1/05-LC1.4.mp3 "https://ict.moe.gov.om/audio/sound/6/English/P1/TTO_6A_LC1.4.mp3"
           ls -l audio/g6-s1/05-LC1.4.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g5-s1/02-1.8.mp3 "https://ict.moe.gov.om/audio/sound/5/English/P1/TTO_5A_1.8.mp3"
+          ls -l audio/g5-s1/02-1.8.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g5-s1/02-1.9.mp3 "https://ict.moe.gov.om/audio/sound/5/English/P1/TTO_5A_1.9.mp3"
+          ls -l audio/g5-s1/02-1.9.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g5-s1/03-2.6.mp3 "https://ict.moe.gov.om/audio/sound/5/English/P1/TTO_5A_2.6.mp3"
+          ls -l audio/g5-s1/03-2.6.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g5-s1/03-2.11.mp3 "https://ict.moe.gov.om/audio/sound/5/English/P1/TTO_5A_2.11.mp3"
+          ls -l audio/g5-s1/03-2.11.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g5-s1/03-2.12.mp3 "https://ict.moe.gov.om/audio/sound/5/English/P1/TTO_5A_2.12.mp3"
+          ls -l audio/g5-s1/03-2.12.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g5-s1/03-2.17.mp3 "https://ict.moe.gov.om/audio/sound/5/English/P1/TTO_5A_2.17.mp3"
+          ls -l audio/g5-s1/03-2.17.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g5-s1/03-2.18.mp3 "https://ict.moe.gov.om/audio/sound/5/English/P1/TTO_5A_2.18.mp3"
+          ls -l audio/g5-s1/03-2.18.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g5-s1/03-2.21.mp3 "https://ict.moe.gov.om/audio/sound/5/English/P1/TTO_5A_2.21.mp3"
+          ls -l audio/g5-s1/03-2.21.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g5-s1/03-2.22.mp3 "https://ict.moe.gov.om/audio/sound/5/English/P1/TTO_5A_2.22.mp3"
+          ls -l audio/g5-s1/03-2.22.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g5-s1/04-3.5.mp3 "https://ict.moe.gov.om/audio/sound/5/English/P1/TTO_5A_3.5.mp3"
+          ls -l audio/g5-s1/04-3.5.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g5-s1/04-3.11.mp3 "https://ict.moe.gov.om/audio/sound/5/English/P1/TTO_5A_3.11.mp3"
+          ls -l audio/g5-s1/04-3.11.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g5-s1/04-3.12.mp3 "https://ict.moe.gov.om/audio/sound/5/English/P1/TTO_5A_3.12.mp3"
+          ls -l audio/g5-s1/04-3.12.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g5-s1/04-3.17.mp3 "https://ict.moe.gov.om/audio/sound/5/English/P1/TTO_5A_3.17.mp3"
+          ls -l audio/g5-s1/04-3.17.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g5-s1/04-3.18.mp3 "https://ict.moe.gov.om/audio/sound/5/English/P1/TTO_5A_3.18.mp3"
+          ls -l audio/g5-s1/04-3.18.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g5-s1/05-4.22.mp3 "https://ict.moe.gov.om/audio/sound/5/English/P1/TTO_5A_4.22.mp3"
+          ls -l audio/g5-s1/05-4.22.mp3
+          curl -sL --retry 4 --retry-delay 3 --max-time 240 -o audio/g5-s1/01-W.8.mp3 "https://ict.moe.gov.om/audio/sound/5/English/P1/TTO_5A_W.8.mp3"
+          ls -l audio/g5-s1/01-W.8.mp3
           file audio/g6-s1/02-1.22.mp3 audio/g6-s1/03-2.20.mp3 audio/g6-s1/06-GR3.1.mp3 audio/g6-s1/06-GR3.2.mp3 || true
       - name: swap grade 5 tracks 4.10 and 4.11 (contents were swapped in the source)
         run: |
@@ -80,3 +112,4 @@ jobs:
 # trigger 2026-12-13: pull grade 6 track 1.22 (drive id added to data.js)
 # trigger 2026-12-13 b: pull grade 6 Learning Club tracks LC1.3 and LC1.4 from the ministry library
 # trigger 2026-12-14: swap grade 5 tracks 4.10 and 4.11 (contents were the wrong way round)
+# trigger 2026-12-14 b: pull the 16 missing grade 5 English tracks (P1) from the ministry library
