@@ -101,6 +101,78 @@ jobs:
             echo "already in the correct order, nothing to do"
           fi
           ls -l "$a" "$b"
+      - name: pull grade 6 semester 2 tracks from the ministry library
+        run: |
+          mkdir -p audio/g6-s2
+          while read -r code; do
+            [ -z "$code" ] && continue
+            [ -s "audio/g6-s2/$code.mp3" ] && continue
+            case "$code" in
+              LC2.*) src="https://ict.moe.gov.om/audio/sound/6/English/P2/TTO_6B_${code}.mp3" ;;
+              *)     src="https://ict.moe.gov.om/audio/sound/6/English/P2/TTO_6B_Track%20${code}.mp3" ;;
+            esac
+            curl -sL --retry 4 --retry-delay 3 --max-time 240 -o "audio/g6-s2/$code.mp3" "$src"
+            head -c 3 "audio/g6-s2/$code.mp3" | grep -q ID3 || { echo "NOT-MP3 $code"; rm -f "audio/g6-s2/$code.mp3"; }
+          done <<'CODES'
+          4.1
+          4.2
+          4.3
+          4.5
+          4.8
+          4.9
+          4.10
+          4.11
+          4.12
+          4.13
+          4.14
+          4.15
+          4.16
+          4.17
+          4.19
+          4.20
+          4.21
+          4.22
+          5.1
+          5.2
+          5.3
+          5.4
+          5.5
+          5.6
+          5.7
+          5.8
+          5.9
+          5.10
+          5.11
+          5.12
+          5.13
+          5.14
+          5.16
+          5.18
+          5.19
+          5.20
+          5.21
+          5.23
+          6.1
+          6.2
+          6.3
+          6.6
+          6.7
+          6.8
+          6.9
+          6.11
+          6.13
+          6.15
+          6.16
+          6.19
+          6.20
+          6.21
+          6.22
+          LC2.1
+          LC2.3
+          LC2.4
+          CODES
+          find audio/g6-s2 -name '*.mp3' | wc -l
+          du -sh audio/g6-s2
       - name: commit
         run: |
           git config user.name "minhaj-bot"
@@ -115,3 +187,5 @@ jobs:
 # trigger 2026-12-14 b: pull the 16 missing grade 5 English tracks (P1) from the ministry library
 
 # redeploy trigger 2026-12-14 c: retry pages deploy after a transient deploy-pages failure
+
+# trigger 2026-12-14 d: pull grade 6 semester 2 tracks (P2) from the ministry library
