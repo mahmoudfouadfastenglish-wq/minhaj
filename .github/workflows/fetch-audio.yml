@@ -350,6 +350,51 @@ jobs:
           LC2.4
           CODES
           find audio/g7-s2 -name '*.mp3' | wc -l
+      - name: pull grade 10 semester 2 tracks from the ministry library
+        run: |
+          mkdir -p audio/g10-s2
+          while read -r code; do
+            [ -z "$code" ] && continue
+            uu=$(echo "$code" | cut -d. -f1); uu=$(printf '%02d' "$uu")
+            out="audio/g10-s2/${uu}-L${code}.mp3"
+            [ -s "$out" ] && continue
+            src="https://ict.moe.gov.om/audio/sound/10/English/P2/G10B%20L${code}.mp3"
+            curl -sL --retry 4 --retry-delay 3 --max-time 240 -o "$out" "$src"
+            sz=$(stat -c%s "$out" 2>/dev/null || echo 0)
+            if [ "$sz" -lt 50000 ]; then echo "TOO-SMALL $code $sz"; rm -f "$out"; fi
+          done <<'CODES'
+          1.1
+          1.2
+          1.3
+          1.4
+          1.5
+          1.6
+          1.7
+          2.1
+          2.2
+          2.3
+          2.4
+          2.5
+          2.6
+          2.7
+          3.1
+          3.2
+          3.3
+          3.4
+          3.5
+          3.6
+          3.7
+          4.1
+          4.2
+          4.3
+          4.4
+          4.5
+          4.6
+          4.7
+          CODES
+          curl -sL --max-time 240 -o audio/g10-s2/01-Intro.mp3 "https://ict.moe.gov.om/audio/sound/10/English/P2/G10B%20Intro.mp3" || true
+          sz=$(stat -c%s audio/g10-s2/01-Intro.mp3 2>/dev/null || echo 0); [ "$sz" -lt 50000 ] && rm -f audio/g10-s2/01-Intro.mp3
+          find audio/g10-s2 -name '*.mp3' | wc -l
       - name: commit
         run: |
           git config user.name "minhaj-bot"
@@ -371,3 +416,5 @@ jobs:
 # trigger 2026-12-14 g: pull grade 8 semester 2 tracks (P2) from the ministry library
 
 # trigger 2026-12-14 h: pull grade 7 semester 2 tracks (P2) from the ministry library
+
+# trigger 2026-12-15: pull grade 10 semester 2 tracks (G10B) from the ministry library
