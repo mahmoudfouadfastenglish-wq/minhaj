@@ -369,7 +369,6 @@ jobs:
           1.4
           1.5
           1.6
-          1.7
           2.1
           2.2
           2.3
@@ -377,6 +376,8 @@ jobs:
           2.5
           2.6
           2.7
+          2.8
+          2.9
           3.1
           3.2
           3.3
@@ -418,3 +419,5 @@ jobs:
 # trigger 2026-12-14 h: pull grade 7 semester 2 tracks (P2) from the ministry library
 
 # trigger 2026-12-15: pull grade 10 semester 2 tracks (G10B) from the ministry library
+
+# trigger 2026-12-16: complete the grade 10 semester 2 set (L2.8 and L2.9 were missing)
